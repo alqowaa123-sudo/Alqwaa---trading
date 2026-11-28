@@ -1,105 +1,42 @@
-الكود الذي ستضعه هو كود برنامج القوة AL QUWWA الذي جهزته لك.
+◈ AL QUWWA | القوة
+الوضع الليلي / النهاري 
+العربية
+مركز القيادة والتحليل
+الاثنين إلى الجمعة | توقيت بيروت
 
-انسخ الكود كاملاً من هنا:
+الذهب XAU/USD
+غير متصل
+بانتظار مصدر الأسعار
+اليورو EUR/USD
+غير متصل
+بانتظار مصدر الأسعار
+ناسداك NASDAQ
+غير متصل
+بانتظار مصدر الأسعار
+الرئيسية
+التحليل الفني
+الأخبار
+الإشارات
+إدارة المخاطر
+السجل
+حالة محرك التحليل
 
-```html
+متوقف
+بانتظار ربط البيانات الحقيقية
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AL QUWWA - القوة</title>
-<style>
-body{margin:0;background:#0b1120;color:#fff;font-family:Arial}
-header{padding:22px;background:#17243a;color:#e9bd55;font-size:25px;font-weight:bold}
-main{padding:20px;max-width:1000px;margin:auto}
-.card{background:#17243a;padding:20px;margin:15px 0;border-radius:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.price{font-size:23px;color:#e9bd55}
-button,input,select{padding:12px;margin:5px;border-radius:8px}
-button{background:#d8aa42;border:0;cursor:pointer}
-.muted{color:#a9b5c8}
-</style>
-</head>
-<body>
-<header>◈ AL QUWWA | القوة</header>
-<main>
-<h2>لوحة التداول والتحليل</h2>
-<p class="muted">مراقبة الأسواق من الاثنين إلى الجمعة | توقيت لبنان</p>
-<div class="grid">
-<div class="card">الذهب XAU/USD<div class="price">بانتظار البيانات</div></div>
-<div class="card">EUR/USD<div class="price">بانتظار البيانات</div></div>
-<div class="card">NASDAQ<div class="price">بانتظار البيانات</div></div>
-</div>
-<div class="card">
-<h3>محرك التحليل الفني</h3>
-<p>الاتجاه: غير متاح</p>
-<p>الدعم والمقاومة: غير متاح</p>
-<p>الزخم: غير متاح</p>
-</div>
-<div class="card">
-<h3>الأخبار الاقتصادية</h3>
-<p>بانتظار ربط مصادر الأخبار المباشرة.</p>
-</div>
-<div class="card">
-<h3>إشارات التداول</h3>
-<h2 style="color:#e9bd55">WAIT - انتظار</h2>
-<p>لا توجد إشارة موثوقة حالياً.</p>
-<p>الثقة: غير متاحة</p>
-<p>وقف الخسارة: غير متاح</p>
-<p>المخاطرة للعائد: غير متاحة</p>
-</div>
-<div class="card">
-<h3>إدارة رأس المال</h3>
-<label>رأس المال بالدولار:</label>
-<input id="capital" type="number" min="100" value="100">
-<label>المخاطرة %:</label>
-<input id="risk" type="number" min="0.1" max="2" value="1" step="0.1">
-<button onclick="calculate()">احسب المخاطرة</button>
-<p id="result">مبلغ المخاطرة: 1 دولار</p>
-</div>
-<div class="card">
-<h3>سجل الصفقات</h3>
-<input id="market" placeholder="اسم السوق">
-<select id="side"><option>BUY</option><option>SELL</option></select>
-<button onclick="save()">حفظ الصفقة</button>
-<div id="history"></div>
-</div>
-</main>
-<script>
-function calculate(){
-let c=Number(document.getElementById('capital').value);
-let r=Number(document.getElementById('risk').value);
-document.getElementById('result').textContent=
-'مبلغ المخاطرة: $'+(c*r/100).toFixed(2);
-}
-function save(){
-let m=document.getElementById('market').value;
-if(!m)return;
-let a=JSON.parse(localStorage.getItem('trades')||'[]');
-a.push(m+' - '+document.getElementById('side').value);
-localStorage.setItem('trades',JSON.stringify(a));
-render();
-}
-function render(){
-let a=JSON.parse(localStorage.getItem('trades')||'[]');
-document.getElementById('history').innerHTML=a.map(x=>'<p>'+x+'</p>').join('');
-}
-render();
-</script>
-</body>
-</html>
-```
+إشارات اليوم
 
-الآن افعل شيئاً واحداً فقط:
+0
+لا توجد إشارات مؤكدة
 
-* انسخ الكود.
+الأخبار المؤثرة
 
-* ضعه في المربع الكبير في GitHub.
+غير متاح
+مصدر الأخبار غير متصل
 
-* اضغط Commit changes.
+تقرير القوة اليومي
+لن يتم اقتراح الذهب أو اليورو أو ناسداك قبل فحص الاتجاه والزخم والدعم والمقاومة والأخبار والمخاطر.
 
-أخبرني عندما تحفظ الملف.
+حماية التداول: الإشارات متوقفة حتى اكتمال البيانات
 
-ملاحظة: هذه واجهة أولية وليست محرك تحليل مباشر بعد؛ لن نعتمد عليها لاتخاذ صفقات حتى نربط الأسعار والأخبار ونختبر التحليلات.
+AL QUWWA © | نظام تحليل ومراقبة | التداول اليدوي فقط
