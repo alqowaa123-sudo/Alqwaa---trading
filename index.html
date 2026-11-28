@@ -1,76 +1,99 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <title>AL QOWAA | القوة - منصة الأسواق</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--panel2:#0d1726;--line:#24334a;--text:#edf3fb;--muted:#93a4bb;--gold:#e6b84c}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14243b 0,#080e19 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-    header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#0a1321dd}
-    .brand{font-size:24px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
-    .status{border:1px solid #315342;background:#10271f;color:#9ce5bd;border-radius:30px;padding:9px 14px;font-size:13px}
-    main{max-width:1500px;margin:auto;padding:26px clamp(14px,3vw,38px) 50px}
-    h1{font-size:clamp(22px,3vw,32px);margin:4px 0 8px}.intro{color:var(--muted);line-height:1.8;margin:0 0 22px}
-    .ticker{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 24px;min-height:76px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .card{background:linear-gradient(145deg,#132137,#0d1726);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
-    .cardhead{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-    .asset{font-size:17px;font-weight:700}.symbol{font-size:12px;color:var(--gold);direction:ltr}
-    .chart{height:390px;width:100%}.chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:100%;width:100%}
-    .section{margin-top:24px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
-    .section h2{font-size:18px;margin:0 0 10px}.section p{color:var(--muted);line-height:1.9;margin:0}
-    .notice{border-right:3px solid var(--gold);padding:12px 14px;background:#241f13;border-radius:8px;color:#f3dfaa;margin-top:18px;line-height:1.8;font-size:13px}
-    footer{text-align:center;color:#71839c;font-size:12px;padding:22px;border-top:1px solid var(--line);margin-top:35px}
-    @media(max-width:850px){.grid{grid-template-columns:1fr}.chart{height:350px}header{align-items:flex-start}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>AL QOWAA | القوة - منصة الأسواق</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#24334a;--text:#edf3fb;--muted:#93a4bb;--gold:#e6b84c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14243b 0,#080e19 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#0a1321dd}
+.brand{font-size:24px;font-weight:800}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.status{border:1px solid #315342;background:#10271f;color:#9ce5bd;border-radius:30px;padding:9px 14px;font-size:13px}
+main{max-width:1500px;margin:auto;padding:26px clamp(14px,3vw,38px) 50px}
+h1{font-size:clamp(22px,3vw,32px);margin:4px 0 8px}.intro{color:var(--muted);line-height:1.8;margin:0 0 22px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.price-card{background:linear-gradient(145deg,#172942,#0d1726);border:1px solid #34465f;border-radius:14px;padding:17px;min-width:0}
+.price-name{font-size:15px;font-weight:700;color:#dce8f7}.price-name small{display:block;color:#91a5bf;font-size:11px;margin-top:6px;direction:ltr;text-align:right}
+.price-value{font-size:clamp(20px,2.5vw,29px);font-weight:800;color:#f2c45e;direction:ltr;text-align:right;margin:14px 0 8px;overflow-wrap:anywhere}
+.price-meta{font-size:11px;color:#9aacc2;min-height:17px;line-height:1.6}
+.ticker{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 24px;min-height:76px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#132137,#0d1726);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.cardhead{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.asset{font-size:17px;font-weight:700}.symbol{font-size:12px;color:var(--gold);direction:ltr}
+.chart{height:390px;width:100%}.chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:100%;width:100%}
+.section{margin-top:24px;background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:18px}
+.section h2{font-size:18px;margin:0 0 10px}.section p{color:var(--muted);line-height:1.9;margin:0}
+.notice{border-right:3px solid var(--gold);padding:12px 14px;background:#241f13;border-radius:8px;color:#f3dfaa;margin-top:18px;line-height:1.8;font-size:13px}
+footer{text-align:center;color:#71839c;font-size:12px;padding:22px;border-top:1px solid var(--line);margin-top:35px}
+@media(max-width:1000px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.chart{height:350px}header{align-items:flex-start}}
+@media(max-width:520px){.prices{grid-template-columns:1fr 1fr}.price-card{padding:12px}.price-value{font-size:19px}}
+</style>
 </head>
 <body>
-<header>
-  <div><div class="brand">◈ AL <span>QOWAA</span> | القوة</div><div class="sub">مركز متابعة الأسواق والتحليل الفني</div></div>
-  <div class="status">● رسوم السوق عبر TradingView</div>
-</header>
+<header><div><div class="brand">◈ AL <span>QOWAA</span> | القوة</div><div class="sub">مركز متابعة الأسواق والتحليل الفني</div></div><div class="status" id="global-status">● جاري الاتصال بمصادر الأسعار</div></header>
 <main>
-  <h1>لوحة الأسواق الرئيسية</h1>
-  <p class="intro">متابعة الرسوم البيانية للأصول الرئيسية. يتم تحميل الأسعار والشموع مباشرة من TradingView؛ وقد تختلف سرعة التحديث حسب البورصة ومصدر البيانات.</p>
-  <div class="ticker">
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-      {
-        "symbols":[
-          {"proName":"OANDA:XAUUSD","title":"الذهب"},
-          {"proName":"NASDAQ:NDX","title":"ناسداك 100"},
-          {"proName":"OANDA:EURUSD","title":"اليورو/الدولار"},
-          {"proName":"COINBASE:BTCUSD","title":"بيتكوين"}
-        ],
-        "showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"ar"
-      }
-      </script>
-    </div>
-  </div>
-  <div class="grid">
-    <section class="card">
-      <div class="cardhead"><div class="asset">الذهب</div><div class="symbol">XAU / USD</div></div>
-      <div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div>
-    </section>
-    <section class="card">
-      <div class="cardhead"><div class="asset">ناسداك 100</div><div class="symbol">NASDAQ / NDX</div></div>
-      <div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"NASDAQ:NDX","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div>
-    </section>
-    <section class="card">
-      <div class="cardhead"><div class="asset">اليورو مقابل الدولار</div><div class="symbol">EUR / USD</div></div>
-      <div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:EURUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div>
-    </section>
-    <section class="card">
-      <div class="cardhead"><div class="asset">بيتكوين</div><div class="symbol">BTC / USD</div></div>
-      <div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"COINBASE:BTCUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div>
-    </section>
-  </div>
-  <section class="section"><h2>حالة منصة AL QOWAA</h2><p>تم تجهيز عرض الأسواق والرسوم البيانية. إشارات الشراء والبيع والتحليل الآلي غير مفعّلة في هذه النسخة؛ لن تظهر توصيات تداول قبل بناء محرك تحليل موثوق وربطه بمصدر بيانات قابل للتحقق.</p></section>
-  <div class="notice">تنبيه: هذه الصفحة للمتابعة والمعلومات فقط وليست توصية استثمارية. قد تكون بعض بيانات الأسواق متأخرة أو تتطلب اشتراكاً لدى مزود البيانات.</div>
-</main>
-<footer>AL QOWAA © 2026 | متابعة الأسواق | التداول اليدوي فقط</footer>
-</body>
-</html>
+<h1>لوحة الأسواق الرئيسية</h1>
+<p class="intro">أسعار رقمية مستقلة عن الرسوم البيانية، مع تحديث تلقائي كل دقيقة. قد تتأخر بعض الأسواق حسب مزود البيانات.</p>
+<section class="prices" aria-label="الأسعار الحالية">
+<div class="price-card"><div class="price-name">الذهب <small>XAU / USD</small></div><div class="price-value" id="p-gold">جارٍ جلب السعر...</div><div class="price-meta" id="m-gold">مصدر: Gold API</div></div>
+<div class="price-card"><div class="price-name">ناسداك 100 <small>NASDAQ: NDX</small></div><div class="price-value" id="p-nasdaq">جارٍ جلب السعر...</div><div class="price-meta" id="m-nasdaq">مصدر: Yahoo Finance</div></div>
+<div class="price-card"><div class="price-name">اليورو مقابل الدولار <small>EUR / USD</small></div><div class="price-value" id="p-eur">جارٍ جلب السعر...</div><div class="price-meta" id="m-eur">مصدر: Yahoo Finance</div></div>
+<div class="price-card"><div class="price-name">بيتكوين <small>BTC / USD</small></div><div class="price-value" id="p-btc">جارٍ جلب السعر...</div><div class="price-meta" id="m-btc">مصدر: Gold API</div></div>
+</section>
+<div class="ticker"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{
+"symbols":[{"proName":"OANDA:XAUUSD","title":"الذهب"},{"proName":"NASDAQ:NDX","title":"ناسداك 100"},{"proName":"OANDA:EURUSD","title":"اليورو/الدولار"},{"proName":"COINBASE:BTCUSD","title":"بيتكوين"}],
+"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"ar"
+}</script></div></div>
+<div class="grid">
+<section class="card"><div class="cardhead"><div class="asset">الذهب</div><div class="symbol">XAU / USD</div></div><div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
+<section class="card"><div class="cardhead"><div class="asset">ناسداك 100</div><div class="symbol">NASDAQ / NDX</div></div><div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"NASDAQ:NDX","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
+<section class="card"><div class="cardhead"><div class="asset">اليورو مقابل الدولار</div><div class="symbol">EUR / USD</div></div><div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:EURUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
+<section class="card"><div class="cardhead"><div class="asset">بيتكوين</div><div class="symbol">BTC / USD</div></div><div class="chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"COINBASE:BTCUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
+</div>
+<section class="section"><h2>حالة منصة AL QOWAA</h2><p>هذه النسخة تعرض أسعار السوق من مزودين خارجيين ورسوم TradingView. إشارات الشراء والبيع والتحليل الآلي غير مفعّلة بعد، ولا توجد توصيات تداول آلية.</p></section>
+<div class="notice">تنبيه: البيانات لأغراض المتابعة فقط وليست توصية استثمارية. تحقق من السعر لدى وسيطك قبل اتخاذ أي قرار؛ قد تكون بعض البيانات متأخرة أو غير متاحة مؤقتاً.</div>
+</main><footer>AL QOWAA © 2026 | متابعة الأسواق | التداول اليدوي فقط</footer>
+<script>
+(function(){
+ const el=id=>document.getElementById(id);
+ const number=(v,n=2)=>new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}).format(v);
+ function show(id,value,detail){el('p-'+id).textContent=value;el('m-'+id).textContent=detail;}
+ function error(id,e){el('p-'+id).textContent='غير متاح حالياً';el('m-'+id).textContent='تعذر جلب السعر: '+e;}
+ async function goldApi(symbol,id,digits){
+  try{
+   const r=await fetch('https://api.gold-api.com/price/'+symbol,{cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const d=await r.json();
+   const p=Number(d.price);
+   if(!Number.isFinite(p))throw Error('استجابة غير متوقعة من المصدر');
+   const stamp=d.updatedAt?new Date(d.updatedAt):new Date();
+   show(id,'$'+number(p,digits),'تحديث المصدر: '+stamp.toLocaleTimeString('ar-LB')+' · Gold API');
+  }catch(e){error(id,e.message);}
+ }
+ async function yahoo(symbol,id,digits,isCurrency){
+  try{
+   const target='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range=1d&interval=1m';
+   const r=await fetch('https://proxy.cors.dev/'+target,{cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const j=await r.json(),d=j.chart?.result?.[0],meta=d?.meta;
+   if(!meta||typeof meta.regularMarketPrice!=='number')throw Error('لا توجد بيانات');
+   const p=meta.regularMarketPrice,prev=meta.chartPreviousClose||meta.previousClose;
+   const change=typeof prev==='number'&&prev?((p-prev)/prev)*100:null;
+   const suffix=change===null?'':'  '+(change>=0?'+':'')+change.toFixed(2)+'%';
+   const stamp=meta.regularMarketTime?new Date(meta.regularMarketTime*1000):new Date();
+   show(id,(isCurrency?'':(meta.currency==='USD'?'$':''))+number(p,digits)+suffix,'آخر تحديث: '+stamp.toLocaleTimeString('ar-LB')+' · Yahoo Finance');
+  }catch(e){error(id,e.message);}
+ }
+ async function refresh(){
+  await Promise.all([goldApi('XAU','gold',2),yahoo('^NDX','nasdaq',2,false),yahoo('EURUSD=X','eur',5,true),goldApi('BTC','btc',2)]);
+  const failed=['gold','nasdaq','eur','btc'].filter(id=>el('p-'+id).textContent==='غير متاح حالياً').length;
+  el('global-status').textContent=failed===0?'● تم تحديث الأسعار':'● تعذّر تحديث '+failed+' من 4 أسعار';
+ }
+ refresh();setInterval(refresh,60000);
+})();
+</script>
+</body></html>
