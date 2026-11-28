@@ -1,185 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
 <title>AL QOWAA TRADING</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#fff;font-family:Arial,Tahoma,sans-serif}
-header{text-align:center;padding:22px 14px;background:#0c1b2e;border-bottom:2px solid #d5a62e}
-header h1{margin:0;color:#f5c542;font-size:27px}
-header p{color:#b9c5d4;margin:9px 0 0}
-main{max-width:1150px;margin:auto;padding:16px}
-h2{color:#f5c542;font-size:20px;margin:25px 0 14px}
-.note{color:#aab9c9;font-size:13px;line-height:1.8}
-.card{background:#102137;border:1px solid #263b53;border-radius:12px;padding:13px;margin:12px 0;overflow:hidden}
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#24334a;--text:#edf3fb;--muted:#93a4bb;--gold:#e6b84c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14243b 0,#080e19 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px 16px;border-bottom:1px solid var(--line);background:#0a1321;text-align:center}
+header h1{margin:0;color:var(--gold);font-size:27px}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1450px;margin:auto;padding:22px 16px 45px}h2{color:var(--gold);font-size:20px;margin:26px 0 12px}
+.note{color:var(--muted);font-size:13px;line-height:1.8}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.price-card,.card{background:linear-gradient(145deg,#132137,#0d1726);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0;overflow:hidden}
+.price-name{font-weight:bold;color:#dce8f7}.price-name small{display:block;color:var(--muted);font-size:11px;margin-top:5px;direction:ltr;text-align:right}
+.price-value{font-size:clamp(19px,2.5vw,28px);font-weight:800;color:#f2c45e;direction:ltr;text-align:right;margin:14px 0 8px;overflow-wrap:anywhere}
+.price-meta{font-size:11px;color:#9aacc2;min-height:18px;line-height:1.6}
+.status{padding:10px 13px;background:#10271f;border:1px solid #315342;border-radius:9px;color:#9ce5bd;font-size:13px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.asset{font-size:18px;font-weight:bold;color:#f5c542;margin-bottom:12px}
-.chart{height:380px;width:100%}
-.tradingview-widget-container{width:100%;overflow:hidden}
-.trade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.asset{font-size:17px;font-weight:bold;color:var(--gold);margin-bottom:10px}
+.chart{height:360px;width:100%}.tradingview-widget-container{width:100%;height:100%;overflow:hidden}.tradingview-widget-container__widget{height:100%;width:100%}
+.trade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #38516c;background:#091727;color:white;font-size:15px;min-width:0}
 button{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer;background:#e5b638;color:#101827}
-button:hover{opacity:.9}
 .delete{background:#a83232;color:white;padding:8px 12px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px;background:#102137;border-radius:10px}
-th,td{padding:11px;text-align:center;border-bottom:1px solid #294057}
-th{color:#f5c542}
-.buy{color:#36d68b;font-weight:bold}
-.sell{color:#ff6868;font-weight:bold}
-footer{text-align:center;color:#8495a9;padding:25px;font-size:12px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.chart{height:350px}}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;background:#102137}
+th,td{padding:11px;text-align:center;border-bottom:1px solid #294057}th{color:var(--gold)}
+.buy{color:#36d68b;font-weight:bold}.sell{color:#ff6868;font-weight:bold}
+footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
+@media(max-width:850px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.chart{height:340px}}
+@media(max-width:420px){main{padding:14px 10px}.price-card{padding:10px}.price-value{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
-<h1>◈ AL QOWAA TRADING</h1>
-<p>منصة متابعة الأسواق والتحليل الفني وإدارة سجل الصفقات</p>
-</header>
+<header><h1>◈ AL QOWAA TRADING</h1><p>منصة متابعة الأسواق والتحليل الفني وإدارة سجل الصفقات</p></header>
 <main>
-<h2>📊 الأسعار المباشرة للأسواق</h2>
-<p class="note">الأسعار من TradingView وقد تتأخر حسب مزود بيانات السوق.</p>
-<div class="card">
-<div class="tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-{
-"width":"100%",
-"height":"450",
-"symbolsGroups":[
-{"name":"الأسواق الرئيسية","symbols":[
-{"name":"OANDA:XAUUSD","displayName":"الذهب XAU/USD"},
-{"name":"NASDAQ:NDX","displayName":"ناسداك 100"},
-{"name":"OANDA:EURUSD","displayName":"اليورو/الدولار"},
-{"name":"COINBASE:BTCUSD","displayName":"بيتكوين"}
-]}],
-"showSymbolLogo":true,
-"isTransparent":false,
-"colorTheme":"dark",
-"locale":"ar"
-}
-</script>
-</div>
-</div>
+<h2>📊 أسعار الأسواق</h2>
+<p class="note">الأسعار الرقمية مستقلة عن الرسوم البيانية، وتحاول الصفحة تحديثها كل دقيقة. قد تتأخر البيانات أو يتعذر مصدر خارجي مؤقتاً.</p>
+<div class="status" id="global-status">جارٍ الاتصال بمصادر الأسعار...</div>
+<section class="prices" aria-label="الأسعار الحالية">
+<div class="price-card"><div class="price-name">الذهب <small>XAU / USD</small></div><div class="price-value" id="p-gold">جارٍ جلب السعر...</div><div class="price-meta" id="m-gold">Gold API</div></div>
+<div class="price-card"><div class="price-name">ناسداك 100 <small>NASDAQ: NDX</small></div><div class="price-value" id="p-nasdaq">جارٍ جلب السعر...</div><div class="price-meta" id="m-nasdaq">Yahoo Finance</div></div>
+<div class="price-card"><div class="price-name">اليورو مقابل الدولار <small>EUR / USD</small></div><div class="price-value" id="p-eur">جارٍ جلب السعر...</div><div class="price-meta" id="m-eur">Yahoo Finance</div></div>
+<div class="price-card"><div class="price-name">بيتكوين <small>BTC / USD</small></div><div class="price-value" id="p-btc">جارٍ جلب السعر...</div><div class="price-meta" id="m-btc">Gold API</div></div>
+</section>
 
 <h2>📈 الرسوم البيانية</h2>
 <section class="grid">
-<article class="card">
-<div class="asset">الذهب XAU/USD</div>
-<div class="chart"><div class="tradingview-widget-container" style="height:100%">
-<div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}
-</script></div></div>
-</article>
-<article class="card">
-<div class="asset">ناسداك 100</div>
-<div class="chart"><div class="tradingview-widget-container" style="height:100%">
-<div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"NASDAQ:NDX","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}
-</script></div></div>
-</article>
-<article class="card">
-<div class="asset">اليورو EUR/USD</div>
-<div class="chart"><div class="tradingview-widget-container" style="height:100%">
-<div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:EURUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}
-</script></div></div>
-</article>
-<article class="card">
-<div class="asset">بيتكوين BTC/USD</div>
-<div class="chart"><div class="tradingview-widget-container" style="height:100%">
-<div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"COINBASE:BTCUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}
-</script></div></div>
-</article>
+<article class="card"><div class="asset">الذهب XAU/USD</div><div class="chart"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}</script></div></div></article>
+<article class="card"><div class="asset">ناسداك 100</div><div class="chart"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"NASDAQ:NDX","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}</script></div></div></article>
+<article class="card"><div class="asset">اليورو EUR/USD</div><div class="chart"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:EURUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}</script></div></div></article>
+<article class="card"><div class="asset">بيتكوين BTC/USD</div><div class="chart"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"COINBASE:BTCUSD","interval":"15","timezone":"Asia/Beirut","theme":"dark","style":"1","locale":"ar","allow_symbol_change":false}</script></div></div></article>
 </section>
 
 <h2>📝 سجل الصفقات</h2>
 <div class="card">
-<form id="tradeForm">
-<div class="trade-form">
-<select id="asset" required>
-<option value="">اختر الأصل</option>
-<option>الذهب XAU/USD</option>
-<option>اليورو EUR/USD</option>
-<option>ناسداك NASDAQ</option>
-<option>البيتكوين BTC/USD</option>
-</select>
-<select id="side" required>
-<option value="BUY">BUY شراء</option>
-<option value="SELL">SELL بيع</option>
-</select>
+<form id="tradeForm"><div class="trade-form">
+<select id="asset" required><option value="">اختر الأصل</option><option>الذهب XAU/USD</option><option>اليورو EUR/USD</option><option>ناسداك NASDAQ</option><option>البيتكوين BTC/USD</option></select>
+<select id="side" required><option value="BUY">BUY شراء</option><option value="SELL">SELL بيع</option></select>
 <input id="entry" type="number" step="any" placeholder="سعر الدخول" required>
 <input id="stop" type="number" step="any" placeholder="وقف الخسارة">
 <input id="target" type="number" step="any" placeholder="الهدف">
 <button type="submit">إضافة الصفقة</button>
-</div>
-</form>
-</div>
+</div></form></div>
 <h2>📚 الصفقات المسجلة</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الأصل</th><th>الاتجاه</th><th>الدخول</th><th>وقف الخسارة</th><th>الهدف</th><th>التاريخ</th><th>حذف</th></tr></thead>
-<tbody id="tradeList"><tr><td colspan="7">لا توجد صفقات مسجلة بعد</td></tr></tbody>
-</table>
-</div>
-<p class="note">يحفظ سجل الصفقات محلياً في المتصفح على هذا الجهاز. لا يتم إرسال أو تنفيذ أي صفقة تلقائياً.</p>
+<div class="table-wrap"><table><thead><tr><th>الأصل</th><th>الاتجاه</th><th>الدخول</th><th>وقف الخسارة</th><th>الهدف</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="tradeList"></tbody></table></div>
+<p class="note">سجل الصفقات محفوظ محلياً في متصفح هذا الجهاز، ولا ينفذ صفقات حقيقية.</p>
 </main>
-<footer>AL QOWAA TRADING © 2026<br>التحليل الفني ليس ضماناً للربح ولا يمثل توصية استثمارية.</footer>
+<footer>AL QOWAA TRADING © 2026 | البيانات للمتابعة وليست توصية استثمارية</footer>
 <script>
-"use strict";
-const form=document.getElementById("tradeForm");
-const list=document.getElementById("tradeList");
-let trades=[];
-try{
-  const saved=JSON.parse(localStorage.getItem("alqowaa_trades")||"[]");
-  if(Array.isArray(saved)) trades=saved;
-}catch(e){trades=[];}
-function saveTrades(){
-  try{localStorage.setItem("alqowaa_trades",JSON.stringify(trades));}
-  catch(e){alert("تعذر الحفظ في المتصفح. تحقق من إعدادات التخزين.");}
-  renderTrades();
-}
-function renderTrades(){
+(function(){
+ const el=id=>document.getElementById(id);
+ const fmt=(v,n=2)=>new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}).format(v);
+ function show(id,value,detail){el('p-'+id).textContent=value;el('m-'+id).textContent=detail;}
+ function fail(id,reason){el('p-'+id).textContent='غير متاح حالياً';el('m-'+id).textContent='سبب التعذر: '+reason;}
+ async function goldApi(symbol,id){
+  try{
+   const response=await fetch('https://api.gold-api.com/price/'+symbol,{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json(),price=Number(data.price);
+   if(!Number.isFinite(price)||price<=0)throw new Error('استجابة سعر غير صالحة');
+   const stamp=data.updatedAt?new Date(data.updatedAt):new Date();
+   show(id,'$'+fmt(price,2),'تحديث المصدر: '+stamp.toLocaleTimeString('ar-LB')+' · Gold API');
+  }catch(error){fail(id,error.message||'فشل الاتصال');}
+ }
+ async function yahoo(symbol,id,digits,currency){
+  try{
+   const target='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range=1d&interval=1d';
+   const response=await fetch('https://proxy.cors.dev/'+target,{cache:'no-store',credentials:'omit'});
+   if(!response.ok){const reason=response.headers.get('X-Cors-Error')||('HTTP '+response.status);throw new Error(reason);}
+   const json=await response.json(),meta=json.chart&&json.chart.result&&json.chart.result[0]&&json.chart.result[0].meta;
+   if(!meta||typeof meta.regularMarketPrice!=='number')throw new Error('لا توجد بيانات من Yahoo');
+   const price=meta.regularMarketPrice,previous=meta.chartPreviousClose||meta.previousClose;
+   const change=typeof previous==='number'&&previous?((price-previous)/previous)*100:null;
+   const delta=change===null?'':'  '+(change>=0?'+':'')+change.toFixed(2)+'%';
+   const stamp=meta.regularMarketTime?new Date(meta.regularMarketTime*1000):new Date();
+   show(id,(currency?'':(meta.currency==='USD'?'$':''))+fmt(price,digits)+delta,'آخر تحديث: '+stamp.toLocaleTimeString('ar-LB')+' · Yahoo Finance');
+  }catch(error){fail(id,error.message||'فشل الاتصال');}
+ }
+ async function refresh(){
+  el('global-status').textContent='جارٍ تحديث الأسعار...';
+  await Promise.all([goldApi('XAU','gold'),yahoo('^NDX','nasdaq',2,false),yahoo('EURUSD=X','eur',5,true),goldApi('BTC','btc')]);
+  const failed=['gold','nasdaq','eur','btc'].filter(id=>el('p-'+id).textContent==='غير متاح حالياً').length;
+  el('global-status').textContent=failed===0?'تم تحديث الأسعار الأربعة':('تعذر تحديث '+failed+' من 4 أسعار؛ راجع سبب التعذر تحت كل سعر');
+ }
+ refresh();setInterval(refresh,60000);
+})();
+
+(function(){
+ const form=document.getElementById('tradeForm'),list=document.getElementById('tradeList');
+ let trades=[];
+ try{const saved=JSON.parse(localStorage.getItem('alqowaa_trades')||'[]');if(Array.isArray(saved))trades=saved;}catch(e){}
+ function render(){
   list.replaceChildren();
-  if(!trades.length){
-    const tr=document.createElement("tr"),td=document.createElement("td");
-    td.colSpan=7;td.textContent="لا توجد صفقات مسجلة بعد";tr.appendChild(td);list.appendChild(tr);return;
-  }
-  trades.forEach((t,i)=>{
-    const tr=document.createElement("tr");
-    [t.asset,t.side,t.entry,t.stop||"-",t.target||"-",t.date].forEach((v,index)=>{
-      const td=document.createElement("td");td.textContent=String(v);
-      if(index===1)td.className=t.side==="BUY"?"buy":"sell";
-      tr.appendChild(td);
-    });
-    const td=document.createElement("td"),btn=document.createElement("button");
-    btn.type="button";btn.textContent="حذف";btn.className="delete";
-    btn.addEventListener("click",()=>{
-      if(confirm("هل تريد حذف هذه الصفقة؟")){trades.splice(i,1);saveTrades();}
-    });
-    td.appendChild(btn);tr.appendChild(td);list.appendChild(tr);
+  if(!trades.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=7;cell.textContent='لا توجد صفقات مسجلة بعد';row.appendChild(cell);list.appendChild(row);return;}
+  trades.forEach((trade,index)=>{
+   const row=document.createElement('tr');
+   [trade.asset,trade.side,trade.entry,trade.stop||'-',trade.target||'-',trade.date].forEach((value,i)=>{
+    const cell=document.createElement('td');cell.textContent=String(value??'');if(i===1)cell.className=trade.side==='BUY'?'buy':'sell';row.appendChild(cell);
+   });
+   const cell=document.createElement('td'),button=document.createElement('button');button.type='button';button.className='delete';button.textContent='حذف';
+   button.addEventListener('click',()=>{if(confirm('هل تريد حذف هذه الصفقة؟')){trades.splice(index,1);save();}});
+   cell.appendChild(button);row.appendChild(cell);list.appendChild(row);
   });
-}
-form.addEventListener("submit",function(e){
-  e.preventDefault();
-  const trade={
-    asset:document.getElementById("asset").value,
-    side:document.getElementById("side").value,
-    entry:document.getElementById("entry").value,
-    stop:document.getElementById("stop").value,
-    target:document.getElementById("target").value,
-    date:new Date().toLocaleString("ar")
-  };
-  trades.unshift(trade);saveTrades();form.reset();
-});
-renderTrades();
+ }
+ function save(){try{localStorage.setItem('alqowaa_trades',JSON.stringify(trades));}catch(e){alert('تعذر حفظ السجل في المتصفح');}render();}
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  trades.unshift({asset:document.getElementById('asset').value,side:document.getElementById('side').value,entry:document.getElementById('entry').value,stop:document.getElementById('stop').value,target:document.getElementById('target').value,date:new Date().toLocaleString('ar')});
+  save();form.reset();
+ });
+ render();
+})();
 </script>
-</body>
-</html>
+</body></html>
