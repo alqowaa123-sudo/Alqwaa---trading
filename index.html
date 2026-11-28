@@ -54,6 +54,12 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
 <h2>🧭 إشارات التحليل الفني الآلية</h2>
 <p class="note">تحليل تجريبي على إطار 15 دقيقة باستخدام EMA 9 وEMA 21 وRSI 14. BUY عندما يتجاوز EMA 9 EMA 21 ويكون RSI 55 أو أعلى. SELL عندما يكون EMA 9 أدنى EMA 21 وRSI 45 أو أقل. غير ذلك: انتظار. ليست توصية استثمارية ولا ضماناً للربح.</p>
 <div class="status" id="signal-status">جارٍ تحميل بيانات التحليل...</div>
+
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px">
+  <button type="button" id="sound-toggle">🔔 تفعيل التنبيهات الصوتية</button>
+  <span id="sound-status" class="note">الصوت متوقف حتى تضغط زر التفعيل.</span>
+</div>
+
 <section class="signal-grid">
 <div class="signal-card"><div class="signal-name">الذهب XAU/USD</div><div class="signal-value signal-wait" id="s-gold">انتظار البيانات</div><div class="signal-meta" id="sm-gold">EMA 9/21 · RSI 14</div></div>
 <div class="signal-card"><div class="signal-name">ناسداك 100</div><div class="signal-value signal-wait" id="s-nasdaq">انتظار البيانات</div><div class="signal-meta" id="sm-nasdaq">EMA 9/21 · RSI 14</div></div>
@@ -205,5 +211,68 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
  render();
 })();
 </script>
+
+<script>
+(function(){
+ const button=document.getElementById('sound-toggle');
+ const status=document.getElementById('sound-status');
+ const ids=['gold','nasdaq','eur','btc'];
+ let audioContext=null,enabled=false,baselineReady=false;
+ let previous={};
+ function readSignals(){
+  const current={};
+  ids.forEach(id=>{
+   const node=document.getElementById('s-'+id);
+   const value=node?node.textContent.trim():'';
+   current[id]=value;
+  });
+  return current;
+ }
+ function beep(){
+  if(!enabled||!audioContext)return;
+  try{
+   const oscillator=audioContext.createOscillator();
+   const gain=audioContext.createGain();
+   oscillator.type='sine';
+   oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
+   gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+   gain.gain.exponentialRampToValueAtTime(0.16,audioContext.currentTime+0.025);
+   gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.42);
+   oscillator.connect(gain);gain.connect(audioContext.destination);
+   oscillator.start();oscillator.stop(audioContext.currentTime+0.44);
+  }catch(e){}
+ }
+ button.addEventListener('click',async()=>{
+  try{
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){status.textContent='هذا المتصفح لا يدعم الصوت.';return;}
+   if(!audioContext)audioContext=new AudioContextClass();
+   if(audioContext.state==='suspended')await audioContext.resume();
+   enabled=!enabled;
+   button.textContent=enabled?'🔕 إيقاف التنبيهات الصوتية':'🔔 تفعيل التنبيهات الصوتية';
+   status.textContent=enabled?'التنبيهات مفعّلة. سيصدر صوت عند ظهور BUY أو SELL جديد.':'تم إيقاف التنبيهات الصوتية.';
+   if(enabled)beep();
+  }catch(error){status.textContent='تعذر تشغيل الصوت؛ جرّب الضغط مرة أخرى.';}
+ });
+ function check(){
+  const current=readSignals();
+  if(!baselineReady){
+   previous=current;baselineReady=true;return;
+  }
+  let changed=false;
+  ids.forEach(id=>{
+   const now=current[id]||'';
+   const before=previous[id]||'';
+   const actionable=(now.includes('BUY')||now.includes('SELL'));
+   const wasActionable=(before.includes('BUY')||before.includes('SELL'));
+   if(actionable&&now!==before&&(!wasActionable||now!==before))changed=true;
+  });
+  previous=current;
+  if(changed&&enabled)beep();
+ }
+ setInterval(check,3000);
+})();
+</script>
+
 </body>
 </html>
