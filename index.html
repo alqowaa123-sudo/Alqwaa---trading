@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 <title>AL QOWAA TRADING</title>
 <style>
@@ -27,22 +28,37 @@ button{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:poin
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;background:#102137}
 th,td{padding:11px;text-align:center;border-bottom:1px solid #294057}th{color:var(--gold)}
 .buy{color:#36d68b;font-weight:bold}.sell{color:#ff6868;font-weight:bold}
+.signal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.signal-card{background:linear-gradient(145deg,#132137,#0d1726);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.signal-name{font-weight:bold;color:#e9c56d}.signal-value{font-size:23px;font-weight:800;margin:12px 0 8px}
+.signal-buy{color:#36d68b}.signal-sell{color:#ff6868}.signal-wait{color:#f2c45e}
+.signal-meta{font-size:12px;line-height:1.8;color:var(--muted)}
 footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
-@media(max-width:850px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.chart{height:340px}}
-@media(max-width:420px){main{padding:14px 10px}.price-card{padding:10px}.price-value{font-size:18px}}
+@media(max-width:850px){.prices,.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.chart{height:340px}}
+@media(max-width:420px){main{padding:14px 10px}.price-card,.signal-card{padding:10px}.price-value{font-size:18px}.signal-value{font-size:20px}}
 </style>
 </head>
 <body>
-<header><h1>◈ AL QOWAA TRADING</h1><p>منصة متابعة الأسواق والتحليل الفني وإدارة سجل الصفقات</p></header>
+<header><h1>◈ AL QOWAA TRADING</h1><p>متابعة الأسواق والتحليل الفني وإدارة سجل الصفقات</p></header>
 <main>
 <h2>📊 أسعار الأسواق</h2>
-<p class="note">الأسعار الرقمية مستقلة عن الرسوم البيانية، وتحاول الصفحة تحديثها كل دقيقة. قد تتأخر البيانات أو يتعذر مصدر خارجي مؤقتاً.</p>
+<p class="note">الأسعار الرقمية مستقلة عن الرسوم البيانية. يتم طلب تحديث جديد كل دقيقة، وقد تتأخر البيانات أو يتعذر مصدر خارجي مؤقتاً.</p>
 <div class="status" id="global-status">جارٍ الاتصال بمصادر الأسعار...</div>
 <section class="prices" aria-label="الأسعار الحالية">
 <div class="price-card"><div class="price-name">الذهب <small>XAU / USD</small></div><div class="price-value" id="p-gold">جارٍ جلب السعر...</div><div class="price-meta" id="m-gold">Gold API</div></div>
 <div class="price-card"><div class="price-name">ناسداك 100 <small>NASDAQ: NDX</small></div><div class="price-value" id="p-nasdaq">جارٍ جلب السعر...</div><div class="price-meta" id="m-nasdaq">Yahoo Finance</div></div>
 <div class="price-card"><div class="price-name">اليورو مقابل الدولار <small>EUR / USD</small></div><div class="price-value" id="p-eur">جارٍ جلب السعر...</div><div class="price-meta" id="m-eur">Yahoo Finance</div></div>
 <div class="price-card"><div class="price-name">بيتكوين <small>BTC / USD</small></div><div class="price-value" id="p-btc">جارٍ جلب السعر...</div><div class="price-meta" id="m-btc">Gold API</div></div>
+</section>
+
+<h2>🧭 إشارات التحليل الفني الآلية</h2>
+<p class="note">تحليل تجريبي على إطار 15 دقيقة باستخدام EMA 9 وEMA 21 وRSI 14. BUY عندما يتجاوز EMA 9 EMA 21 ويكون RSI 55 أو أعلى. SELL عندما يكون EMA 9 أدنى EMA 21 وRSI 45 أو أقل. غير ذلك: انتظار. ليست توصية استثمارية ولا ضماناً للربح.</p>
+<div class="status" id="signal-status">جارٍ تحميل بيانات التحليل...</div>
+<section class="signal-grid">
+<div class="signal-card"><div class="signal-name">الذهب XAU/USD</div><div class="signal-value signal-wait" id="s-gold">انتظار البيانات</div><div class="signal-meta" id="sm-gold">EMA 9/21 · RSI 14</div></div>
+<div class="signal-card"><div class="signal-name">ناسداك 100</div><div class="signal-value signal-wait" id="s-nasdaq">انتظار البيانات</div><div class="signal-meta" id="sm-nasdaq">EMA 9/21 · RSI 14</div></div>
+<div class="signal-card"><div class="signal-name">اليورو EUR/USD</div><div class="signal-value signal-wait" id="s-eur">انتظار البيانات</div><div class="signal-meta" id="sm-eur">EMA 9/21 · RSI 14</div></div>
+<div class="signal-card"><div class="signal-name">بيتكوين BTC/USD</div><div class="signal-value signal-wait" id="s-btc">انتظار البيانات</div><div class="signal-meta" id="sm-btc">EMA 9/21 · RSI 14</div></div>
 </section>
 
 <h2>📈 الرسوم البيانية</h2>
@@ -54,8 +70,7 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
 </section>
 
 <h2>📝 سجل الصفقات</h2>
-<div class="card">
-<form id="tradeForm"><div class="trade-form">
+<div class="card"><form id="tradeForm"><div class="trade-form">
 <select id="asset" required><option value="">اختر الأصل</option><option>الذهب XAU/USD</option><option>اليورو EUR/USD</option><option>ناسداك NASDAQ</option><option>البيتكوين BTC/USD</option></select>
 <select id="side" required><option value="BUY">BUY شراء</option><option value="SELL">SELL بيع</option></select>
 <input id="entry" type="number" step="any" placeholder="سعر الدخول" required>
@@ -67,13 +82,14 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
 <div class="table-wrap"><table><thead><tr><th>الأصل</th><th>الاتجاه</th><th>الدخول</th><th>وقف الخسارة</th><th>الهدف</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="tradeList"></tbody></table></div>
 <p class="note">سجل الصفقات محفوظ محلياً في متصفح هذا الجهاز، ولا ينفذ صفقات حقيقية.</p>
 </main>
-<footer>AL QOWAA TRADING © 2026 | البيانات للمتابعة وليست توصية استثمارية</footer>
+<footer>AL QOWAA TRADING © 2026 | البيانات للتحليل والمتابعة وليست توصية استثمارية</footer>
+
 <script>
 (function(){
  const el=id=>document.getElementById(id);
  const fmt=(v,n=2)=>new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}).format(v);
  function show(id,value,detail){el('p-'+id).textContent=value;el('m-'+id).textContent=detail;}
- function fail(id,reason){el('p-'+id).textContent='غير متاح حالياً';el('m-'+id).textContent='سبب التعذر: '+reason;}
+ function fail(id,reason){el('p-'+id).textContent='غير متاح حالياً';el('m-'+id).textContent='تعذر المصدر: '+reason;}
  async function goldApi(symbol,id){
   try{
    const response=await fetch('https://api.gold-api.com/price/'+symbol,{cache:'no-store'});
@@ -84,27 +100,83 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
    show(id,'$'+fmt(price,2),'تحديث المصدر: '+stamp.toLocaleTimeString('ar-LB')+' · Gold API');
   }catch(error){fail(id,error.message||'فشل الاتصال');}
  }
- async function yahoo(symbol,id,digits,currency){
+ async function yahooQuote(symbol,id,digits){
   try{
    const target='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range=1d&interval=1d';
    const response=await fetch('https://proxy.cors.dev/'+target,{cache:'no-store',credentials:'omit'});
-   if(!response.ok){const reason=response.headers.get('X-Cors-Error')||('HTTP '+response.status);throw new Error(reason);}
+   if(!response.ok)throw new Error('HTTP '+response.status);
    const json=await response.json(),meta=json.chart&&json.chart.result&&json.chart.result[0]&&json.chart.result[0].meta;
-   if(!meta||typeof meta.regularMarketPrice!=='number')throw new Error('لا توجد بيانات من Yahoo');
+   if(!meta||typeof meta.regularMarketPrice!=='number')throw new Error('لا توجد بيانات');
    const price=meta.regularMarketPrice,previous=meta.chartPreviousClose||meta.previousClose;
    const change=typeof previous==='number'&&previous?((price-previous)/previous)*100:null;
    const delta=change===null?'':'  '+(change>=0?'+':'')+change.toFixed(2)+'%';
    const stamp=meta.regularMarketTime?new Date(meta.regularMarketTime*1000):new Date();
-   show(id,(currency?'':(meta.currency==='USD'?'$':''))+fmt(price,digits)+delta,'آخر تحديث: '+stamp.toLocaleTimeString('ar-LB')+' · Yahoo Finance');
+   show(id,(meta.currency==='USD'?'$':'')+fmt(price,digits)+delta,'آخر تحديث: '+stamp.toLocaleTimeString('ar-LB')+' · Yahoo Finance');
   }catch(error){fail(id,error.message||'فشل الاتصال');}
  }
- async function refresh(){
+ async function refreshPrices(){
   el('global-status').textContent='جارٍ تحديث الأسعار...';
-  await Promise.all([goldApi('XAU','gold'),yahoo('^NDX','nasdaq',2,false),yahoo('EURUSD=X','eur',5,true),goldApi('BTC','btc')]);
+  await Promise.all([goldApi('XAU','gold'),yahooQuote('^NDX','nasdaq',2),yahooQuote('EURUSD=X','eur',5),goldApi('BTC','btc')]);
   const failed=['gold','nasdaq','eur','btc'].filter(id=>el('p-'+id).textContent==='غير متاح حالياً').length;
   el('global-status').textContent=failed===0?'تم تحديث الأسعار الأربعة':('تعذر تحديث '+failed+' من 4 أسعار؛ راجع سبب التعذر تحت كل سعر');
  }
- refresh();setInterval(refresh,60000);
+ refreshPrices();setInterval(refreshPrices,60000);
+})();
+
+(function(){
+ const el=id=>document.getElementById(id);
+ const signalSymbols={gold:'GC=F',nasdaq:'^NDX',eur:'EURUSD=X',btc:'BTC-USD'};
+ function ema(values,period){
+  if(values.length<period)return null;
+  const k=2/(period+1);
+  let value=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+  for(let i=period;i<values.length;i++)value=values[i]*k+value*(1-k);
+  return value;
+ }
+ function rsi(values,period=14){
+  if(values.length<=period)return null;
+  let gains=0,losses=0;
+  for(let i=1;i<=period;i++){const d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}
+  let avgGain=gains/period,avgLoss=losses/period;
+  for(let i=period+1;i<values.length;i++){
+   const d=values[i]-values[i-1],gain=Math.max(d,0),loss=Math.max(-d,0);
+   avgGain=(avgGain*(period-1)+gain)/period;avgLoss=(avgLoss*(period-1)+loss)/period;
+  }
+  if(avgLoss===0)return 100;
+  return 100-(100/(1+avgGain/avgLoss));
+ }
+ async function analyze(key,symbol){
+  const target='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range=5d&interval=15m';
+  const response=await fetch('https://proxy.cors.dev/'+target,{cache:'no-store',credentials:'omit'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const json=await response.json(),result=json.chart&&json.chart.result&&json.chart.result[0];
+  const closes=result&&result.indicators&&result.indicators.quote&&result.indicators.quote[0]&&result.indicators.quote[0].close;
+  const values=(closes||[]).filter(v=>typeof v==='number'&&Number.isFinite(v));
+  if(values.length<30)throw new Error('بيانات تاريخية غير كافية');
+  const fast=ema(values,9),slow=ema(values,21),momentum=rsi(values,14);
+  let signal='انتظار',className='signal-wait';
+  if(fast>slow&&momentum>=55){signal='BUY شراء';className='signal-buy';}
+  else if(fast<slow&&momentum<=45){signal='SELL بيع';className='signal-sell';}
+  const digits=key==='eur'?5:2;
+  el('s-'+key).textContent=signal;
+  el('s-'+key).className='signal-value '+className;
+  el('sm-'+key).textContent='EMA 9: '+fast.toFixed(digits)+' · EMA 21: '+slow.toFixed(digits)+' · RSI 14: '+momentum.toFixed(1)+' · 15 دقيقة';
+  return true;
+ }
+ async function refreshSignals(){
+  el('signal-status').textContent='جارٍ تحليل الأصول الأربعة...';
+  const results=await Promise.all(Object.entries(signalSymbols).map(async([key,symbol])=>{
+   try{await analyze(key,symbol);return true;}
+   catch(error){
+    el('s-'+key).textContent='غير متاح';el('s-'+key).className='signal-value signal-wait';
+    el('sm-'+key).textContent='تعذر جلب بيانات التحليل: '+(error.message||'خطأ اتصال');
+    return false;
+   }
+  }));
+  const count=results.filter(Boolean).length;
+  el('signal-status').textContent=count===4?'اكتمل تحليل الأصول الأربعة · يتجدد كل دقيقة':('اكتمل تحليل '+count+' من 4 أصول؛ قد يكون مصدر البيانات غير متاح');
+ }
+ refreshSignals();setInterval(refreshSignals,60000);
 })();
 
 (function(){
@@ -133,4 +205,5 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
  render();
 })();
 </script>
-</body></html>
+</body>
+</html>
