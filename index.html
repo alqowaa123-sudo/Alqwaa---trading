@@ -2,19 +2,22 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AL QOWAA TRADING</title>
 <style>
-body{margin:0;background:#081321;color:#fff;font-family:Arial,Tahoma}
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:white;font-family:Arial,Tahoma}
 header{text-align:center;padding:22px;background:#10243b;border-bottom:2px solid #d6ad45}
-h1{color:#e8bd54;margin:5px}
-main{max-width:1200px;margin:auto;padding:16px}
-h2{color:#e8bd54;text-align:center}
-.panel{background:#10243b;border:1px solid #29415d;border-radius:12px;padding:12px;margin:15px 0;overflow:hidden}
-.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.chart{height:380px}
-@media(max-width:700px){.charts{grid-template-columns:1fr}.chart{height:350px}}
-footer{text-align:center;color:#9aabc0;padding:20px}
+h1{color:#e8bd54;margin:0}
+main{max-width:1100px;margin:auto;padding:18px}
+h2{text-align:center;color:#e8bd54}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#10243b;border:1px solid #29415d;border-radius:12px;padding:14px;min-width:0}
+.card h3{text-align:center;color:#e8bd54}
+.widget{min-height:125px;width:100%}
+.chart{height:350px;width:100%}
+footer{text-align:center;padding:20px;color:#9aabc0}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -22,37 +25,66 @@ footer{text-align:center;color:#9aabc0;padding:20px}
 <h1>◈ AL QOWAA TRADING</h1>
 <p>منصة متابعة الأسواق العالمية</p>
 </header>
+
 <main>
-<h2>الأسعار المباشرة</h2>
-<div class="panel">
+<h2>أسعار الأسواق</h2>
+<div class="grid">
+
+<div class="card">
+<h3>الذهب XAU/USD</h3>
+<div class="widget">
 <div class="tradingview-widget-container">
 <div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-{
-"width":"100%",
-"height":"450",
-"symbolsGroups":[
-{"name":"الأسواق الرئيسية","symbols":[
-{"name":"OANDA:XAUUSD","displayName":"الذهب XAU/USD"},
-{"name":"NASDAQ:NDX","displayName":"ناسداك 100"},
-{"name":"OANDA:EURUSD","displayName":"اليورو/الدولار"},
-{"name":"COINBASE:BTCUSD","displayName":"بيتكوين"}
-]}
-],
-"showSymbolLogo":true,
-"isTransparent":false,
-"colorTheme":"dark",
-"locale":"ar"
-}
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"OANDA:XAUUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
 </script>
 </div>
 </div>
+</div>
+
+<div class="card">
+<h3>ناسداك 100</h3>
+<div class="widget">
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"NASDAQ:NDX","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
+</script>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>اليورو EUR/USD</h3>
+<div class="widget">
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"OANDA:EURUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
+</script>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>بيتكوين BTC/USD</h3>
+<div class="widget">
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"COINBASE:BTCUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
+</script>
+</div>
+</div>
+</div>
+
+</div>
 
 <h2>الرسوم البيانية</h2>
-<div class="charts">
+<div class="grid">
 
-<div class="panel">
-<h3>الذهب XAU/USD</h3>
+<div class="card">
+<h3>الذهب</h3>
 <div class="chart">
 <div class="tradingview-widget-container" style="height:100%">
 <div class="tradingview-widget-container__widget"></div>
@@ -63,8 +95,8 @@ footer{text-align:center;color:#9aabc0;padding:20px}
 </div>
 </div>
 
-<div class="panel">
-<h3>ناسداك 100</h3>
+<div class="card">
+<h3>ناسداك</h3>
 <div class="chart">
 <div class="tradingview-widget-container" style="height:100%">
 <div class="tradingview-widget-container__widget"></div>
@@ -75,8 +107,8 @@ footer{text-align:center;color:#9aabc0;padding:20px}
 </div>
 </div>
 
-<div class="panel">
-<h3>اليورو EUR/USD</h3>
+<div class="card">
+<h3>اليورو</h3>
 <div class="chart">
 <div class="tradingview-widget-container" style="height:100%">
 <div class="tradingview-widget-container__widget"></div>
@@ -87,8 +119,8 @@ footer{text-align:center;color:#9aabc0;padding:20px}
 </div>
 </div>
 
-<div class="panel">
-<h3>بيتكوين BTC/USD</h3>
+<div class="card">
+<h3>بيتكوين</h3>
 <div class="chart">
 <div class="tradingview-widget-container" style="height:100%">
 <div class="tradingview-widget-container__widget"></div>
@@ -99,11 +131,6 @@ footer{text-align:center;color:#9aabc0;padding:20px}
 </div>
 </div>
 
-</div>
-<div class="panel">
-<h3>حالة المنصة</h3>
-<p>أسعار ورسوم بيانية من TradingView. بيانات الأسواق قد تكون متأخرة حسب مزود البيانات.</p>
-<p>إشارات BUY وSELL والتحليل الآلي غير مفعّلة حالياً.</p>
 </div>
 </main>
 <footer>AL QOWAA TRADING © 2026</footer>
