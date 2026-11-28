@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -16,7 +15,7 @@ h2{color:#f5c542;font-size:20px;margin:25px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .card{background:#102137;border:1px solid #263b53;border-radius:12px;padding:13px;overflow:hidden}
 .asset{font-size:18px;font-weight:bold;color:#f5c542;margin-bottom:12px}
-.widget{height:180px}
+.widget{min-height:115px}
 .analysis{height:390px}
 .tradingview-widget-container{width:100%;overflow:hidden}
 .trade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -31,109 +30,95 @@ th{color:#f5c542}
 .buy{color:#36d68b;font-weight:bold}
 .sell{color:#ff6868;font-weight:bold}
 .note{color:#aab9c9;font-size:13px;line-height:1.8}
-.status{color:#36d68b;font-weight:bold}
 footer{text-align:center;color:#8495a9;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>AL QOWAA TRADING</h1>
-<p>منصة متابعة الأسواق والتحليل الفني</p>
+<p>منصة متابعة الأسواق والتحليل الفني وإدارة سجل الصفقات</p>
 </header>
-
 <main>
-<h2>📊 أسعار الأسواق المباشرة</h2>
-
+<h2>📊 أسعار الأسواق من TradingView</h2>
+<p class="note">تعرض الأسعار المتاحة من مزود TradingView. قد تكون بعض الأسواق مغلقة أو بياناتها متأخرة حسب مزود السوق ونوع الاشتراك.</p>
 <section class="grid">
-
 <article class="card">
 <div class="asset">الذهب XAU/USD</div>
 <div class="tradingview-widget-container widget">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-{"symbol":"OANDA:XAUUSD","width":"100%","height":"180","locale":"ar","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":true}
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"OANDA:XAUUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">اليورو / الدولار EUR/USD</div>
 <div class="tradingview-widget-container widget">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-{"symbol":"OANDA:EURUSD","width":"100%","height":"180","locale":"ar","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":true}
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"OANDA:EURUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">ناسداك 100 NASDAQ</div>
 <div class="tradingview-widget-container widget">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-{"symbol":"NASDAQ:NDX","width":"100%","height":"180","locale":"ar","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":true}
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"NASDAQ:NDX","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">البيتكوين BTC/USD</div>
 <div class="tradingview-widget-container widget">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-{"symbol":"COINBASE:BTCUSD","width":"100%","height":"180","locale":"ar","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":true}
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+{"symbol":"COINBASE:BTCUSD","width":"100%","locale":"ar","colorTheme":"dark","isTransparent":true}
 </script>
 </div>
 </article>
-
 </section>
 
 <h2>📈 التحليل الفني وإشارات السوق</h2>
 <p class="note">تعرض هذه المؤشرات التقييم الفني من TradingView. راجع الإشارة والإطار الزمني قبل اتخاذ أي قرار.</p>
-
 <section class="grid">
-
 <article class="card">
 <div class="asset">تحليل الذهب</div>
 <div class="tradingview-widget-container analysis">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
 {"interval":"1h","width":"100%","isTransparent":true,"height":"390","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"single","locale":"ar","colorTheme":"dark"}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">تحليل اليورو / الدولار</div>
 <div class="tradingview-widget-container analysis">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
 {"interval":"1h","width":"100%","isTransparent":true,"height":"390","symbol":"OANDA:EURUSD","showIntervalTabs":true,"displayMode":"single","locale":"ar","colorTheme":"dark"}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">تحليل ناسداك</div>
 <div class="tradingview-widget-container analysis">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
 {"interval":"1h","width":"100%","isTransparent":true,"height":"390","symbol":"NASDAQ:NDX","showIntervalTabs":true,"displayMode":"single","locale":"ar","colorTheme":"dark"}
 </script>
 </div>
 </article>
-
 <article class="card">
 <div class="asset">تحليل البيتكوين</div>
 <div class="tradingview-widget-container analysis">
 <div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
 {"interval":"1h","width":"100%","isTransparent":true,"height":"390","symbol":"COINBASE:BTCUSD","showIntervalTabs":true,"displayMode":"single","locale":"ar","colorTheme":"dark"}
 </script>
 </div>
 </article>
-
 </section>
 
 <h2>📝 سجل الصفقات</h2>
@@ -162,95 +147,65 @@ footer{text-align:center;color:#8495a9;padding:25px;font-size:12px}
 <h2>📚 الصفقات المسجلة</h2>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
-<th>الأصل</th>
-<th>الاتجاه</th>
-<th>الدخول</th>
-<th>وقف الخسارة</th>
-<th>الهدف</th>
-<th>التاريخ</th>
-<th>حذف</th>
-</tr>
-</thead>
-<tbody id="tradeList">
-<tr><td colspan="7">لا توجد صفقات مسجلة بعد</td></tr>
-</tbody>
+<thead><tr><th>الأصل</th><th>الاتجاه</th><th>الدخول</th><th>وقف الخسارة</th><th>الهدف</th><th>التاريخ</th><th>حذف</th></tr></thead>
+<tbody id="tradeList"><tr><td colspan="7">لا توجد صفقات مسجلة بعد</td></tr></tbody>
 </table>
 </div>
-
 <p class="note">يتم حفظ الصفقات محلياً في المتصفح على هذا الجهاز. لا يتم إرسال أو تنفيذ أي صفقة تلقائياً.</p>
 </main>
-
-<footer>
-AL QOWAA TRADING © 2026
-<br>
-التحليل الفني ليس ضماناً للربح ولا يمثل توصية استثمارية.
-</footer>
-
+<footer>AL QOWAA TRADING © 2026<br>التحليل الفني ليس ضماناً للربح ولا يمثل توصية استثمارية.</footer>
 <script>
 const form=document.getElementById("tradeForm");
 const list=document.getElementById("tradeList");
 let trades=[];
-
 try{
-trades=JSON.parse(localStorage.getItem("alqowaa_trades")||"[]");
-if(!Array.isArray(trades)) trades=[];
+  trades=JSON.parse(localStorage.getItem("alqowaa_trades")||"[]");
+  if(!Array.isArray(trades)) trades=[];
 }catch(e){trades=[];}
-
 function saveTrades(){
-localStorage.setItem("alqowaa_trades",JSON.stringify(trades));
-renderTrades();
+  try{localStorage.setItem("alqowaa_trades",JSON.stringify(trades));}
+  catch(e){alert("تعذر الحفظ في المتصفح. تحقق من إعدادات التخزين.");}
+  renderTrades();
 }
-
 function renderTrades(){
-list.innerHTML="";
-if(!trades.length){
-list.innerHTML='<tr><td colspan="7">لا توجد صفقات مسجلة بعد</td></tr>';
-return;
+  list.innerHTML="";
+  if(!trades.length){
+    list.innerHTML='<tr><td colspan="7">لا توجد صفقات مسجلة بعد</td></tr>';
+    return;
+  }
+  trades.forEach((t,i)=>{
+    const tr=document.createElement("tr");
+    [t.asset,t.side,t.entry,t.stop||"-",t.target||"-",t.date].forEach((v,index)=>{
+      const td=document.createElement("td");
+      td.textContent=v;
+      if(index===1) td.className=t.side==="BUY"?"buy":"sell";
+      tr.appendChild(td);
+    });
+    const td=document.createElement("td");
+    const btn=document.createElement("button");
+    btn.textContent="حذف";btn.className="delete";
+    btn.onclick=()=>{
+      if(confirm("هل تريد حذف هذه الصفقة؟")){
+        trades.splice(i,1);saveTrades();
+      }
+    };
+    td.appendChild(btn);tr.appendChild(td);list.appendChild(tr);
+  });
 }
-trades.forEach((t,i)=>{
-const tr=document.createElement("tr");
-const values=[t.asset,t.side,t.entry,t.stop||"-",t.target||"-",t.date];
-values.forEach((v,index)=>{
-const td=document.createElement("td");
-td.textContent=v;
-if(index===1) td.className=t.side==="BUY"?"buy":"sell";
-tr.appendChild(td);
-});
-const td=document.createElement("td");
-const btn=document.createElement("button");
-btn.textContent="حذف";
-btn.className="delete";
-btn.onclick=()=>{
-if(confirm("هل تريد حذف هذه الصفقة؟")){
-trades.splice(i,1);
-saveTrades();
-}
-};
-td.appendChild(btn);
-tr.appendChild(td);
-list.appendChild(tr);
-});
-}
-
 form.addEventListener("submit",function(e){
-e.preventDefault();
-const trade={
-asset:document.getElementById("asset").value,
-side:document.getElementById("side").value,
-entry:document.getElementById("entry").value,
-stop:document.getElementById("stop").value,
-target:document.getElementById("target").value,
-date:new Date().toLocaleString("ar")
-};
-trades.unshift(trade);
-saveTrades();
-form.reset();
-alert("تمت إضافة الصفقة بنجاح");
+  e.preventDefault();
+  const trade={
+    asset:document.getElementById("asset").value,
+    side:document.getElementById("side").value,
+    entry:document.getElementById("entry").value,
+    stop:document.getElementById("stop").value,
+    target:document.getElementById("target").value,
+    date:new Date().toLocaleString("ar")
+  };
+  trades.unshift(trade);saveTrades();form.reset();
+  alert("تمت إضافة الصفقة بنجاح");
 });
-
 renderTrades();
 </script>
 </body>
-</html>
+  </html>
