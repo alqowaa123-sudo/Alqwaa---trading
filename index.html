@@ -58,6 +58,8 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px">
   <button type="button" id="sound-toggle">🔔 تفعيل التنبيهات الصوتية</button>
   <span id="sound-status" class="note">الصوت متوقف حتى تضغط زر التفعيل.</span>
+  <button type="button" id="notify-toggle">📲 تفعيل إشعارات الشاشة</button>
+  <span id="notify-status" class="note">إشعارات الشاشة متوقفة.</span>
 </div>
 
 <section class="signal-grid">
@@ -210,15 +212,45 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
  });
  render();
 })();
-</script>
 
-<script>
 (function(){
  const button=document.getElementById('sound-toggle');
  const status=document.getElementById('sound-status');
+ const notifyButton=document.getElementById('notify-toggle');
+ const notifyStatus=document.getElementById('notify-status');
  const ids=['gold','nasdaq','eur','btc'];
- let audioContext=null,enabled=false,baselineReady=false;
+ const names={
+  gold:'الذهب XAU/USD',
+  nasdaq:'ناسداك 100',
+  eur:'اليورو EUR/USD',
+  btc:'البيتكوين BTC/USD'
+ };
+ let audioContext=null,enabled=false,notificationsEnabled=false,baselineReady=false;
  let previous={};
+
+ notifyButton.addEventListener('click',async()=>{
+  if(!('Notification' in window)){
+   notifyStatus.textContent='هذا المتصفح لا يدعم إشعارات الشاشة.';
+   return;
+  }
+  try{
+   const permission=await Notification.requestPermission();
+   if(permission==='granted'){
+    notificationsEnabled=true;
+    notifyButton.textContent='🔕 إيقاف إشعارات الشاشة';
+    notifyStatus.textContent='إشعارات الشاشة مفعّلة.';
+    new Notification('AL QOWAA TRADING',{
+     body:'تم تفعيل إشعارات الشاشة بنجاح.'
+    });
+   }else{
+    notificationsEnabled=false;
+    notifyStatus.textContent='لم يتم السماح بالإشعارات. تحقق من إعدادات الموقع.';
+   }
+  }catch(error){
+   notifyStatus.textContent='تعذر تفعيل الإشعارات في هذا المتصفح.';
+  }
+ });
+
  function readSignals(){
   const current={};
   ids.forEach(id=>{
@@ -254,6 +286,7 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
    if(enabled)beep();
   }catch(error){status.textContent='تعذر تشغيل الصوت؛ جرّب الضغط مرة أخرى.';}
  });
+
  function check(){
   const current=readSignals();
   if(!baselineReady){
@@ -263,9 +296,18 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
   ids.forEach(id=>{
    const now=current[id]||'';
    const before=previous[id]||'';
-   const actionable=(now.includes('BUY')||now.includes('SELL'));
-   const wasActionable=(before.includes('BUY')||before.includes('SELL'));
-   if(actionable&&now!==before&&(!wasActionable||now!==before))changed=true;
+   const actionable=now.includes('BUY')||now.includes('SELL');
+   if(actionable&&now!==before){
+    changed=true;
+    if(notificationsEnabled&&'Notification' in window&&Notification.permission==='granted'){
+     try{
+      new Notification('AL QOWAA TRADING',{
+       body:names[id]+' : '+now,
+       tag:'alqowaa-'+id
+      });
+     }catch(e){}
+    }
+   }
   });
   previous=current;
   if(changed&&enabled)beep();
@@ -273,6 +315,5 @@ footer{text-align:center;color:#8495a9;padding:24px;font-size:12px}
  setInterval(check,3000);
 })();
 </script>
-
 </body>
 </html>
