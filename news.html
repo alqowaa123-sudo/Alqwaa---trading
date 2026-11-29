@@ -5,39 +5,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b12">
-<title>M&S | Economic News</title>
-
+<title>AL QOWAA TRADING | Economic News</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:12px;
- background:#080b12;color:#fff;
- font-family:Arial,Tahoma,sans-serif
-}
-.container{max-width:650px;margin:auto}
-.header{
- background:linear-gradient(135deg,#20283a,#090d15);
- border:1px solid #b49345;
- border-radius:14px;padding:17px;margin-bottom:13px
-}
+body{margin:0;padding:12px;background:#080b12;color:#fff;font-family:Arial,Tahoma,sans-serif}
+.container{max-width:700px;margin:auto}
+.header{background:linear-gradient(135deg,#20283a,#090d15);border:1px solid #b49345;border-radius:14px;padding:17px;margin-bottom:13px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{color:#e6c16b;font-size:21px;font-weight:bold}
+.logo{color:#e6c16b;font-size:22px;font-weight:bold;margin-top:12px}
 .sub{font-size:11px;color:#9ba8bb;margin-top:7px}
 a{color:#e6c16b;text-decoration:none;font-size:12px}
 .status{font-size:11px;color:#aab4c4;margin-top:12px}
-h3{font-size:16px;color:#e6c16b;margin:17px 0 10px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{
- background:#131c2a;border:1px solid #28364a;
- border-radius:10px;padding:11px 4px;text-align:center
-}
+.stat{background:#131c2a;border:1px solid #28364a;border-radius:10px;padding:11px 4px;text-align:center}
 .stat b{display:block;font-size:20px;color:#e6c16b}
 .stat span{font-size:10px;color:#aab4c4}
-.news{
- background:#131c2a;border:1px solid #2b394e;
- border-right:3px solid #c9a44e;
- border-radius:11px;padding:12px;margin-bottom:9px
-}
+h3{font-size:16px;color:#e6c16b;margin:18px 0 10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+input,select{width:100%;padding:12px;background:#131c2a;border:1px solid #34445b;border-radius:9px;color:white;font-size:12px;min-width:0}
+.news{background:#131c2a;border:1px solid #2b394e;border-right:3px solid #c9a44e;border-radius:11px;padding:12px;margin-bottom:9px}
 .title{font-weight:bold;font-size:14px;line-height:1.8}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag{font-size:10px;padding:5px 8px;border-radius:6px;background:#263449;color:#dce5f2}
@@ -47,39 +33,26 @@ h3{font-size:16px;color:#e6c16b;margin:17px 0 10px}
 .good{background:#123c2b;color:#70e5a3}
 .bad{background:#491c26;color:#ff9aa5}
 .neutral{background:#303746;color:#d0d7e2}
-.details{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:6px;margin:10px 0
-}
-.detail{background:#0c1420;border-radius:7px;padding:8px 4px;text-align:center}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.detail{background:#0c1420;border-radius:7px;padding:8px 4px;text-align:center;min-width:0}
 .detail span{display:block;color:#8494a9;font-size:10px}
 .detail b{font-size:12px;display:block;margin-top:5px;overflow-wrap:anywhere}
 .description{font-size:11px;color:#bac5d3;line-height:1.8}
 .time{font-size:10px;color:#8190a5;margin-top:9px}
-button{
- width:100%;padding:12px;border:0;border-radius:9px;
- background:#c6a34f;color:#10131a;font-weight:bold;
- font-size:14px;margin:12px 0;cursor:pointer
-}
-.empty{
- background:#131c2a;border:1px solid #29374b;
- border-radius:11px;padding:22px;text-align:center;
- color:#aab6c6;font-size:12px;line-height:2
-}
+button{width:100%;padding:12px;border:0;border-radius:9px;background:#c6a34f;color:#10131a;font-weight:bold;font-size:14px;margin:12px 0;cursor:pointer}
+.empty{background:#131c2a;border:1px solid #29374b;border-radius:11px;padding:22px;text-align:center;color:#aab6c6;font-size:12px;line-height:2}
 .footer{text-align:center;color:#69788e;font-size:10px;padding:18px}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <div class="header">
  <div class="top">
   <a href="index.html">← العودة للتداول</a>
-  <span style="color:#e6c16b;font-size:11px">M&S</span>
+  <span style="color:#e6c16b;font-size:12px">M&S</span>
  </div>
  <div class="logo">AL QOWAA TRADING</div>
- <div class="sub">ECONOMIC NEWS CENTER</div>
+ <div class="sub">LIVE ECONOMIC NEWS CENTER</div>
  <div class="status" id="status">جاري الاتصال بمصدر الأخبار...</div>
 </div>
 
@@ -91,51 +64,47 @@ button{
 
 <h3>الأخبار الاقتصادية المباشرة</h3>
 
+<div class="controls">
+ <input id="search" type="search" placeholder="ابحث عن خبر أو عملة..." oninput="applyFilters()">
+ <select id="impactFilter" onchange="applyFilters()">
+  <option value="all">كل مستويات التأثير</option>
+  <option value="high">تأثير قوي</option>
+  <option value="medium">تأثير متوسط</option>
+  <option value="low">تأثير ضعيف</option>
+ </select>
+</div>
+
 <div id="newsList">
  <div class="empty">جاري تحميل الأخبار الاقتصادية...</div>
 </div>
 
 <button onclick="loadNews()">↻ تحديث الأخبار الآن</button>
-
-<div class="footer">
- AL QOWAA TRADING © 2026
-<br>Economic News Dashboard
-</div>
+<div class="footer">AL QOWAA TRADING © 2026<br>Economic News Dashboard</div>
 </div>
 
 <script>
-const NEWS_API_URL =
-"https://raspy-leaf-28e2.alqowaa123.workers.dev/api/news";
-
+const NEWS_API_URL="https://raspy-leaf-28e2.alqowaa123.workers.dev/api/news";
 let eventsCache=[];
 
 function safe(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function impactInfo(value){
  const v=String(value||"").toLowerCase();
- if(v.includes("high")||v.includes("عالي")||v.includes("قوي"))
-  return ["قوي","high"];
- if(v.includes("medium")||v.includes("moderate")||v.includes("متوسط"))
-  return ["متوسط","medium"];
- if(v.includes("low")||v.includes("ضعيف"))
-  return ["ضعيف","low"];
+ if(v.includes("high")||v.includes("عالي")||v.includes("قوي"))return ["قوي","high"];
+ if(v.includes("medium")||v.includes("moderate")||v.includes("متوسط"))return ["متوسط","medium"];
+ if(v.includes("low")||v.includes("ضعيف"))return ["ضعيف","low"];
  return ["غير محدد",""];
 }
 
 function sentimentInfo(e){
  const s=String(e.sentiment||e.direction||"").toLowerCase();
- if(["positive","good","bullish"].includes(s))
-  return ["إيجابي","good"];
- if(["negative","bad","bearish"].includes(s))
-  return ["سلبي","bad"];
- if(["neutral"].includes(s))
-  return ["محايد","neutral"];
-
+ if(["positive","good","bullish"].includes(s))return ["إيجابي","good"];
+ if(["negative","bad","bearish"].includes(s))return ["سلبي","bad"];
+ if(["neutral"].includes(s))return ["محايد","neutral"];
  return ["بانتظار التقييم","neutral"];
 }
 
@@ -147,94 +116,76 @@ function formatDate(value){
 }
 
 function renderNews(events){
- eventsCache=events;
  let high=0,actual=0;
-
  document.getElementById("total").textContent=events.length;
 
  const html=events.map(e=>{
   const impact=impactInfo(e.impact);
   const sentiment=sentimentInfo(e);
-
   if(impact[0]==="قوي")high++;
 
   const actualValue=e.actual;
-  if(actualValue!==undefined && actualValue!==null && actualValue!=="")
-   actual++;
-
-  const title=e.event||e.title||"خبر اقتصادي";
-  const currency=e.currency||"عام";
-
-  const previous=e.previous??"—";
-  const estimate=e.estimate??e.forecast??"—";
-  const actualText=actualValue??"لم يصدر بعد";
-
-  const description=e.description||
-   "حدث اقتصادي قد يؤثر على الأسواق حسب النتيجة والتوقعات.";
+  if(actualValue!==undefined&&actualValue!==null&&actualValue!=="")actual++;
 
   return `
   <article class="news">
-   <div class="title">${safe(title)}</div>
-
+   <div class="title">${safe(e.event||e.title||"خبر اقتصادي")}</div>
    <div class="tags">
-    <span class="tag">${safe(currency)}</span>
+    <span class="tag">${safe(e.currency||"عام")}</span>
     <span class="tag ${sentiment[1]}">${sentiment[0]}</span>
     <span class="tag ${impact[1]}">التأثير ${impact[0]}</span>
    </div>
-
    <div class="details">
-    <div class="detail">
-     <span>السابق</span>
-     <b>${safe(previous)}</b>
-    </div>
-    <div class="detail">
-     <span>التوقع</span>
-     <b>${safe(estimate)}</b>
-    </div>
-    <div class="detail">
-     <span>الفعلي</span>
-     <b>${safe(actualText)}</b>
-    </div>
+    <div class="detail"><span>السابق</span><b>${safe(e.previous??"—")}</b></div>
+    <div class="detail"><span>التوقع</span><b>${safe(e.estimate??e.forecast??"—")}</b></div>
+    <div class="detail"><span>الفعلي</span><b>${safe(actualValue??"لم يصدر بعد")}</b></div>
    </div>
-
-   <div class="description">${safe(description)}</div>
+   <div class="description">${safe(e.description||"حدث اقتصادي قد يؤثر على الأسواق حسب النتيجة والتوقعات.")}</div>
    <div class="time">موعد الخبر: ${safe(formatDate(e.date))}</div>
   </article>`;
  }).join("");
 
  document.getElementById("newsList").innerHTML=
-  html||'<div class="empty">لا توجد أخبار متاحة حالياً.</div>';
+ html||'<div class="empty">لا توجد أخبار متاحة حالياً.</div>';
 
  document.getElementById("highCount").textContent=high;
  document.getElementById("resultsCount").textContent=actual;
 }
 
+function applyFilters(){
+ const search=document.getElementById("search").value.trim().toLowerCase();
+ const filter=document.getElementById("impactFilter").value;
+
+ const filtered=eventsCache.filter(e=>{
+  const title=String(e.event||e.title||"").toLowerCase();
+  const currency=String(e.currency||"").toLowerCase();
+  const impact=impactInfo(e.impact)[1];
+  const matchesSearch=title.includes(search)||currency.includes(search);
+  const matchesImpact=filter==="all"||impact===filter;
+  return matchesSearch&&matchesImpact;
+ });
+ renderNews(filtered);
+ document.getElementById("total").textContent=eventsCache.length;
+}
+
 async function loadNews(){
  const status=document.getElementById("status");
- const list=document.getElementById("newsList");
-
  status.textContent="جاري تحديث الأخبار...";
  try{
-  const response=await fetch(NEWS_API_URL,{
-   cache:"no-store"
-  });
-
-  if(!response.ok)
-   throw new Error("HTTP "+response.status);
+  const response=await fetch(NEWS_API_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
 
   const data=await response.json();
   const events=Array.isArray(data)?data:data.events;
+  if(!Array.isArray(events))throw new Error("Invalid events");
 
-  if(!Array.isArray(events))
-   throw new Error("Invalid events");
-
-  renderNews(events);
-
+  eventsCache=events;
+  applyFilters();
   status.textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar");
  }catch(error){
   status.textContent="تعذر الاتصال بمصدر الأخبار";
-  list.innerHTML=
-   '<div class="empty">لم تصل بيانات الأخبار.<br>تأكد من رابط مصدر الأخبار أو مسار API في Worker.</div>';
+  document.getElementById("newsList").innerHTML=
+  '<div class="empty">لم تصل بيانات الأخبار.<br>تحقق من رابط مصدر الأخبار أو Worker API.</div>';
  }
 }
 
