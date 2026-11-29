@@ -6,44 +6,21 @@
 <meta name="theme-color" content="#080b12">
 <title>AL QOWAA TRADING | M&S MARKET INTELLIGENCE</title>
 <style>
-:root{
-  --bg:#030711;--panel:#050b20;--border:#26334d;
-  --gold:#b18a24;--gold2:#d0aa45;--muted:#8792a8;
-  --green:#36c98b;--red:#f07878;
-}
+:root{--bg:#030711;--panel:#050b20;--border:#26334d;--gold:#b18a24;--gold2:#d0aa45;--muted:#8792a8;--green:#36c98b;--red:#f07878}
 *{box-sizing:border-box}
-body{
-  margin:0;padding:16px;background:var(--bg);color:#f5f7fb;
-  font-family:Arial,Tahoma,sans-serif
-}
+body{margin:0;padding:16px;background:var(--bg);color:#f5f7fb;font-family:Arial,Tahoma,sans-serif}
 .container{max-width:760px;margin:10px auto 30px}
-.header{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:22px;padding:38px 22px 26px;margin-bottom:34px;
-  text-align:center;min-height:250px
-}
+.header{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:38px 22px 26px;margin-bottom:34px;text-align:center;min-height:250px}
 .logo{color:var(--gold);font-size:clamp(25px,6vw,42px);font-weight:800;letter-spacing:.5px}
 .sub{font-size:clamp(17px,4vw,25px);margin-top:38px;color:#f2f3f7}
-button{
-  border:0;border-radius:14px;background:#805600;color:#fff;
-  padding:16px 23px;font-size:17px;font-weight:bold;
-  margin-top:28px;cursor:pointer
-}
+button{border:0;border-radius:14px;background:#805600;color:#fff;padding:16px 23px;font-size:17px;font-weight:bold;margin-top:28px;cursor:pointer}
 button:disabled{opacity:.65;cursor:wait}
 .status{font-size:15px;color:var(--muted);margin-top:22px;min-height:22px}
 h2{font-size:clamp(24px,5vw,34px);color:var(--gold);margin:36px 0 26px}
 .markets{display:grid;grid-template-columns:1fr;gap:38px}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:22px;min-height:235px;padding:30px 25px;
-  display:flex;flex-direction:column;justify-content:space-between
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:22px;min-height:235px;padding:30px 25px;display:flex;flex-direction:column;justify-content:space-between}
 .asset-name{font-size:25px;font-weight:bold;text-align:right}
-.price{
-  color:var(--gold);font-size:clamp(30px,7vw,42px);
-  font-weight:bold;text-align:right;direction:ltr;
-  min-height:52px;margin:22px 0
-}
+.price{color:var(--gold);font-size:clamp(30px,7vw,42px);font-weight:bold;text-align:right;direction:ltr;min-height:52px;margin:22px 0}
 .meta{color:var(--muted);font-size:16px;text-align:right;line-height:1.8}
 .meta.error{color:#e08a8a}
 .change{font-size:14px;margin-top:5px}
@@ -51,196 +28,89 @@ h2{font-size:clamp(24px,5vw,34px);color:var(--gold);margin:36px 0 26px}
 .links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:28px 0}
 a{color:var(--gold2);text-decoration:none}
 .footer{text-align:center;color:#657189;font-size:12px;padding:18px}
-@media(max-width:420px){
- body{padding:12px}.header{padding:32px 15px 22px}
- .card{min-height:215px;padding:25px 19px}
- .asset-name{font-size:22px}
-}
+@media(max-width:420px){body{padding:12px}.header{padding:32px 15px 22px}.card{min-height:215px;padding:25px 19px}.asset-name{font-size:22px}}
 </style>
 </head>
 <body>
 <main class="container">
-  <header class="header">
-    <div class="logo">AL QOWAA TRADING</div>
-    <div class="sub">M&amp;S MARKET INTELLIGENCE</div>
-    <button id="refreshBtn" type="button" onclick="refreshAll()">تحديث الأسعار الآن</button>
-    <div class="status" id="status" aria-live="polite">جاري الاتصال بمصادر الأسعار...</div>
-  </header>
-
-  <h2>أسعار الأسواق المباشرة</h2>
-  <section class="markets" id="markets">
-    <article class="card" id="GOLD">
-      <div class="asset-name">الذهب XAU/USD</div>
-      <div class="price">—</div><div class="meta">جاري جلب السعر...</div>
-    </article>
-    <article class="card" id="BTC">
-      <div class="asset-name">BITCOIN USD</div>
-      <div class="price">—</div><div class="meta">جاري جلب السعر...</div>
-    </article>
-    <article class="card" id="NASDAQ">
-      <div class="asset-name">NASDAQ 100</div>
-      <div class="price">—</div><div class="meta">جاري جلب السعر...</div>
-    </article>
-    <article class="card" id="EURUSD">
-      <div class="asset-name">EUR/USD</div>
-      <div class="price">—</div><div class="meta">جاري جلب السعر...</div>
-    </article>
-  </section>
-
-  <nav class="links">
-    <a href="news.html">الأخبار الاقتصادية</a>
-  </nav>
-  <footer class="footer">AL QOWAA TRADING © 2026<br>M&amp;S MARKET INTELLIGENCE</footer>
+<header class="header">
+<div class="logo">AL QOWAA TRADING</div>
+<div class="sub">M&amp;S MARKET INTELLIGENCE</div>
+<button id="refreshBtn" type="button" onclick="refreshAll()">تحديث الأسعار الآن</button>
+<div class="status" id="status" aria-live="polite">جاري الاتصال بمصادر الأسعار...</div>
+</header>
+<h2>أسعار الأسواق المباشرة</h2>
+<section class="markets">
+<article class="card" id="GOLD"><div class="asset-name">الذهب XAU/USD</div><div class="price">—</div><div class="meta">جاري جلب السعر...</div></article>
+<article class="card" id="BTC"><div class="asset-name">BITCOIN USD</div><div class="price">—</div><div class="meta">جاري جلب السعر...</div></article>
+<article class="card" id="NASDAQ"><div class="asset-name">NASDAQ 100</div><div class="price">—</div><div class="meta">جاري جلب السعر...</div></article>
+<article class="card" id="EURUSD"><div class="asset-name">EUR/USD</div><div class="price">—</div><div class="meta">جاري جلب السعر...</div></article>
+</section>
+<nav class="links"><a href="news.html">الأخبار الاقتصادية</a></nav>
+<footer class="footer">AL QOWAA TRADING © 2026<br>M&amp;S MARKET INTELLIGENCE</footer>
 </main>
-
 <script>
 "use strict";
-
-const ASSETS = [
-  {id:"GOLD", name:"الذهب XAU/USD", type:"gold", symbol:"XAU", digits:2},
-  {id:"BTC", name:"BITCOIN USD", type:"gold", symbol:"BTC", digits:2},
-  {id:"NASDAQ", name:"NASDAQ 100", type:"yahoo", symbol:"^NDX", digits:2},
-  {id:"EURUSD", name:"EUR/USD", type:"yahoo", symbol:"EURUSD=X", digits:5}
+const ASSETS=[
+{id:"GOLD",name:"الذهب XAU/USD",symbol:"XAUUSD=X",digits:2},
+{id:"BTC",name:"BITCOIN USD",symbol:"BTC-USD",digits:2},
+{id:"NASDAQ",name:"NASDAQ 100",symbol:"^NDX",digits:2},
+{id:"EURUSD",name:"EUR/USD",symbol:"EURUSD=X",digits:5}
 ];
-
-const byId = id => document.getElementById(id);
-const numberFormat = (value, digits) => Number(value).toLocaleString("en-US", {
-  minimumFractionDigits:digits, maximumFractionDigits:digits
-});
-
-async function fetchJSON(url, timeoutMs=15000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      method:"GET", cache:"no-store", signal:controller.signal,
-      headers:{"Accept":"application/json"}
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
+const byId=id=>document.getElementById(id);
+const numberFormat=(v,d)=>Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+async function fetchJSON(url,timeoutMs=15000){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{const response=await fetch(url,{cache:"no-store",signal:controller.signal,headers:{"Accept":"application/json"}});
+ if(!response.ok)throw new Error("HTTP "+response.status);return await response.json();}
+ finally{clearTimeout(timer);}
 }
-
-function setCard(asset, price, details, change=null) {
-  const card = byId(asset.id);
-  let changeHtml = "";
-  if (Number.isFinite(change)) {
-    const cls = change >= 0 ? "up" : "down";
-    const sign = change > 0 ? "+" : "";
-    changeHtml = `<div class="change ${cls}">التغير اليومي: ${sign}${change.toFixed(2)}%</div>`;
-  }
-  card.innerHTML = `
-    <div class="asset-name">${asset.name}</div>
-    <div class="price">${numberFormat(price, asset.digits)}</div>
-    <div class="meta">${details}${changeHtml}</div>`;
+function setCard(asset,price,details,change=null){
+ let changeHtml="";
+ if(Number.isFinite(change)){const cls=change>=0?"up":"down";const sign=change>0?"+":"";changeHtml=`<div class="change ${cls}">التغير اليومي: ${sign}${change.toFixed(2)}%</div>`;}
+ byId(asset.id).innerHTML=`<div class="asset-name">${asset.name}</div><div class="price">${numberFormat(price,asset.digits)}</div><div class="meta">${details}${changeHtml}</div>`;
 }
-
-function setError(asset, error) {
-  const card = byId(asset.id);
-  const message = String(error && error.message ? error.message : error)
-    .replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  card.innerHTML = `
-    <div class="asset-name">${asset.name}</div>
-    <div class="price">—</div>
-    <div class="meta error">تعذر جلب السعر: ${message}</div>`;
+function setError(asset,error){
+ const msg=String(error&&error.message?error.message:error).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ byId(asset.id).innerHTML=`<div class="asset-name">${asset.name}</div><div class="price">—</div><div class="meta error">تعذر جلب السعر: ${msg}</div>`;
 }
-
-async function getGoldApiPrice(symbol) {
-  const data = await fetchJSON(
-    "https://api.gold-api.com/price/" + encodeURIComponent(symbol) + "?_=" + Date.now()
-  );
-  const price = Number(data && data.price);
-  if (!Number.isFinite(price) || price <= 0) throw new Error("لم يصل سعر صالح");
-  return {
-    price,
-    updatedAt: data.updatedAt || data.updatedAtReadable || new Date().toISOString()
-  };
+async function getYahooPrice(symbol){
+ const yahooUrl="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=1d&interval=1m";
+ const urls=[
+ "https://api.allorigins.win/raw?url="+encodeURIComponent(yahooUrl),
+ "https://corsproxy.io/?url="+encodeURIComponent(yahooUrl)
+ ];
+ let lastError=new Error("تعذر الاتصال بمصدر الأسعار");
+ for(const url of urls){
+  try{
+   const data=await fetchJSON(url);
+   const result=data&&data.chart&&data.chart.result&&data.chart.result[0];
+   if(!result||!result.meta)throw new Error("لم تصل بيانات السوق");
+   const meta=result.meta;const quote=result.indicators&&result.indicators.quote&&result.indicators.quote[0];
+   const closes=quote&&Array.isArray(quote.close)?quote.close.filter(v=>Number.isFinite(Number(v))):[];
+   const price=Number(meta.regularMarketPrice||closes[closes.length-1]);
+   if(!Number.isFinite(price)||price<=0)throw new Error("السعر غير متاح");
+   const previous=Number(meta.chartPreviousClose||meta.previousClose);
+   const change=Number.isFinite(previous)&&previous>0?((price-previous)/previous)*100:null;
+   const updated=meta.regularMarketTime?new Date(meta.regularMarketTime*1000).toLocaleString("ar"):new Date().toLocaleTimeString("ar");
+   return{price,change,updated};
+  }catch(e){lastError=e;}
+ }
+ throw lastError;
 }
-
-async function getYahooPrice(symbol) {
-  const yahooUrl =
-    "https://query1.finance.yahoo.com/v8/finance/chart/" +
-    encodeURIComponent(symbol) + "?range=1d&interval=1m";
-
-  // Yahoo Finance لا يتيح CORS للمتصفح؛ نستخدم وسيط CORS.
-  const urls = [
-    "https://proxy.cors.dev/" + yahooUrl,
-    "https://api.allorigins.win/raw?url=" + encodeURIComponent(yahooUrl)
-  ];
-
-  let lastError = new Error("تعذر الاتصال بمصدر المؤشر");
-  for (const url of urls) {
-    try {
-      const data = await fetchJSON(url);
-      const result = data && data.chart && data.chart.result && data.chart.result[0];
-      if (!result || !result.meta) throw new Error("لم تصل بيانات المؤشر");
-
-      const meta = result.meta;
-      const quote = result.indicators && result.indicators.quote &&
-                    result.indicators.quote[0];
-      const closes = quote && Array.isArray(quote.close)
-        ? quote.close.filter(v => Number.isFinite(Number(v))) : [];
-
-      const price = Number(meta.regularMarketPrice || closes[closes.length - 1]);
-      if (!Number.isFinite(price) || price <= 0) throw new Error("السعر غير متاح");
-
-      const previous = Number(meta.chartPreviousClose || meta.previousClose);
-      const change = Number.isFinite(previous) && previous > 0
-        ? ((price - previous) / previous) * 100 : null;
-
-      const marketTime = meta.regularMarketTime
-        ? new Date(meta.regularMarketTime * 1000).toLocaleString("ar")
-        : new Date().toLocaleTimeString("ar");
-
-      return {price, change, updatedAt:marketTime};
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError;
+async function loadAsset(asset){
+ try{const r=await getYahooPrice(asset.symbol);setCard(asset,r.price,"آخر تحديث: "+r.updated,r.change);return true;}
+ catch(e){setError(asset,e);return false;}
 }
-
-async function loadAsset(asset) {
-  try {
-    const result = asset.type === "gold"
-      ? await getGoldApiPrice(asset.symbol)
-      : await getYahooPrice(asset.symbol);
-
-    setCard(asset, result.price, "آخر تحديث: " + result.updatedAt, result.change);
-    return true;
-  } catch (error) {
-    setError(asset, error);
-    return false;
-  }
+let refreshing=false;
+async function refreshAll(){
+ if(refreshing)return;refreshing=true;const btn=byId("refreshBtn");const status=byId("status");
+ btn.disabled=true;btn.textContent="جاري التحديث...";status.textContent="جاري تحديث أسعار الأسواق...";
+ try{const results=await Promise.all(ASSETS.map(loadAsset));const count=results.filter(Boolean).length;
+ status.textContent="تم استلام أسعار "+count+" من "+ASSETS.length+" أسواق | "+new Date().toLocaleTimeString("ar");
+ }finally{refreshing=false;btn.disabled=false;btn.textContent="تحديث الأسعار الآن";}
 }
-
-let refreshing = false;
-async function refreshAll() {
-  if (refreshing) return;
-  refreshing = true;
-
-  const button = byId("refreshBtn");
-  const status = byId("status");
-  button.disabled = true;
-  button.textContent = "جاري التحديث...";
-  status.textContent = "جاري تحديث أسعار الأسواق...";
-
-  try {
-    const results = await Promise.all(ASSETS.map(loadAsset));
-    const success = results.filter(Boolean).length;
-    status.textContent = "تم استلام أسعار " + success + " من " +
-      ASSETS.length + " أسواق | " + new Date().toLocaleTimeString("ar");
-  } finally {
-    refreshing = false;
-    button.disabled = false;
-    button.textContent = "تحديث الأسعار الآن";
-  }
-}
-
-refreshAll();
-setInterval(refreshAll, 60000);
+refreshAll();setInterval(refreshAll,60000);
 </script>
 </body>
 </html>
