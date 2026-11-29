@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>AL QOWAA TRADING | Economic News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b12;color:#fff;
+ font-family:Arial,Tahoma,sans-serif;
+ padding:15px;
+}
+.container{max-width:650px;margin:auto}
+.header{
+ background:linear-gradient(135deg,#171d29,#090d15);
+ border:1px solid #a98736;border-radius:15px;
+ padding:18px;margin-bottom:15px;
+}
+.logo{color:#d9b45b;font-size:21px;font-weight:bold}
+.subtitle{color:#9da8ba;font-size:12px;margin-top:7px}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:12px
+}
+.back{
+ color:#e2bd65;text-decoration:none;font-size:13px
+}
+.status{font-size:11px;color:#aaa}
+h2{font-size:17px;color:#e5c16c;margin:20px 0 12px}
+.summary{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;margin-bottom:17px
+}
+.stat{
+ background:#121a27;border:1px solid #263346;
+ border-radius:10px;padding:12px 5px;text-align:center
+}
+.stat b{display:block;font-size:19px;color:#e6c36d}
+.stat span{font-size:11px;color:#9ca8b9}
+.news{
+ background:#121a27;border:1px solid #263346;
+ border-right:3px solid #d5ad50;
+ border-radius:11px;padding:13px;margin-bottom:10px
+}
+.news-title{font-weight:bold;font-size:14px;line-height:1.7}
+.meta{
+ display:flex;gap:7px;flex-wrap:wrap;
+ margin:9px 0
+}
+.tag{
+ font-size:11px;padding:5px 8px;
+ border-radius:6px;background:#202c3d;color:#d7dfec
+}
+.good{background:#123c2b;color:#65e6a0}
+.bad{background:#431c25;color:#ff8793}
+.neutral{background:#303746;color:#cbd1dc}
+.impact{background:#47381a;color:#f0cb68}
+.description{
+ color:#b8c3d1;font-size:12px;line-height:1.8
+}
+.time{font-size:10px;color:#8391a4;margin-top:9px}
+.empty{
+ text-align:center;padding:30px 12px;
+ color:#9ca8b9;background:#121a27;
+ border:1px solid #263346;border-radius:12px;
+ line-height:2
+}
+.refresh{
+ width:100%;border:0;border-radius:9px;
+ padding:12px;background:#c7a34e;
+ color:#10131a;font-weight:bold;font-size:14px;
+ margin:12px 0;cursor:pointer
+}
+.footer{text-align:center;color:#66758a;font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+ <div class="top">
+  <a class="back" href="index.html">← العودة للتداول</a>
+  <span class="status" id="status">جاري الاتصال...</span>
+ </div>
+ <div class="logo">M&S | AL QOWAA TRADING</div>
+ <div class="subtitle">ECONOMIC NEWS CENTER</div>
+</div>
+
+<div class="summary">
+ <div class="stat"><b id="total">0</b><span>كل الأخبار</span></div>
+ <div class="stat"><b id="positive">0</b><span>إيجابي</span></div>
+ <div class="stat"><b id="negative">0</b><span>سلبي</span></div>
+</div>
+
+<h2>الأخبار الاقتصادية</h2>
+<div id="newsList">
+ <div class="empty">جاري تحميل الأخبار الاقتصادية...</div>
+</div>
+
+<button class="refresh" onclick="loadNews()">↻ تحديث الأخبار</button>
+
+<div class="footer">
+ AL QOWAA TRADING © 2026
+<br>Economic News Dashboard
+</div>
+
+</div>
+
+<script>
+/*
+ضع رابط مصدر الأخبار الحقيقي هنا عند ربطه.
+المصدر يجب أن يعيد JSON يحتوي على events.
+*/
+const NEWS_API_URL = "./news.json";
+
+async function loadNews(){
+ const list=document.getElementById("newsList");
+ const status=document.getElementById("status");
+
+ list.innerHTML='<div class="empty">جاري تحميل الأخبار...</div>';
+ status.textContent="جاري التحديث";
+
+ try{
+  const response=await fetch(NEWS_API_URL,{cache:"no-store"});
+  if(!response.ok) throw new Error("Feed unavailable");
+
+  const data=await response.json();
+  const events=Array.isArray(data)?data:data.events;
+
+  if(!Array.isArray(events)) throw new Error("Invalid news format");
+
+  renderNews(events);
+  status.textContent="تم تحديث البيانات";
+ }catch(error){
+  list.innerHTML=
+   '<div class="empty">لا توجد بيانات أخبار متاحة حالياً.<br>سيتم عرض الأخبار عند ربط مصدر البيانات الحقيقي.</div>';
+  status.textContent="بانتظار مصدر الأخبار";
+  document.getElementById("total").textContent="0";
+  document.getElementById("positive").textContent="0";
+  document.getElementById("negative").textContent="0";
+ }
+}
+
+function renderNews(events){
+ const list=document.getElementById("newsList");
+ let positive=0,negative=0;
+
+ document.getElementById("total").textContent=events.length;
+
+ if(!events.length){
+  list.innerHTML='<div class="empty">لا توجد أخبار حالياً</div>';
+  return;
+ }
+
+ list.innerHTML=events.map(e=>{
+  const sentiment=(e.sentiment||"neutral").toLowerCase();
+  const isGood=sentiment==="positive";
+  const isBad=sentiment==="negative";
+
+  if(isGood)positive++;
+  if(isBad)negative++;
+
+  const sentimentText=isGood?"إيجابي":isBad?"سلبي":"محايد / غير محدد";
+  const sentimentClass=isGood?"good":isBad?"bad":"neutral";
+
+  const impact=(e.impact||"unknown").toLowerCase();
+  const impactText={
+   high:"قوي",medium:"متوسط",low:"ضعيف"
+  }[impact]||"غير محدد";
+
+  const date=e.date?new Date(e.date).toLocaleString("ar"): "وقت غير محدد";
+
+  return `
+   <div class="news">
+    <div class="news-title">${escapeHTML(e.event||e.title||"خبر اقتصادي")}</div>
+    <div class="meta">
+     <span class="tag">${escapeHTML(e.currency||"عام")}</span>
+     <span class="tag ${sentimentClass}">${sentimentText}</span>
+     <span class="tag impact">التأثير: ${impactText}</span>
+    </div>
+    <div class="description">
+     ${escapeHTML(e.description||"لا يوجد شرح إضافي للخبر.")}
+    </div>
+    <div class="time">${escapeHTML(date)}</div>
+   </div>
+  `;
+ }).join("");
+
+ document.getElementById("positive").textContent=positive;
+ document.getElementById("negative").textContent=negative;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+loadNews();
+</script>
+</body>
+</html>
