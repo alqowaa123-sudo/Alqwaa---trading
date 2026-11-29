@@ -5,631 +5,361 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
-<title>AL QOWAA TRADING | M&S</title>
-
+<title>AL QOWAA TRADING</title>
 <style>
-:root{
- --bg:#080b12;--panel:#111b2b;--panel2:#0c1421;
- --gold:#e6c16b;--gold2:#c6a34f;--text:#f5f6f8;
- --muted:#91a0b5;--line:#29384d;
- --green:#20cf85;--red:#ff6375;--blue:#69bfff;
-}
+:root{--bg:#080b12;--panel:#121d2d;--gold:#e6c16b;--line:#30415a;--muted:#9aa9bd;--green:#20d18a;--red:#ff6578}
 *{box-sizing:border-box}
-body{
- margin:0;padding:12px;background:var(--bg);color:var(--text);
- font-family:Arial,Tahoma,sans-serif
-}
-.container{max-width:1000px;margin:auto}
-.header{
- background:linear-gradient(135deg,#202b40,#090d16);
- border:1px solid #a98b49;border-radius:16px;
- padding:18px;margin-bottom:13px
-}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-size:23px;font-weight:bold;color:var(--gold);margin-top:13px}
-.sub{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:1px}
-.status{font-size:11px;color:#aab6c8;margin-top:12px;line-height:1.8}
+body{margin:0;padding:12px;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}
+main{max-width:950px;margin:auto}
+header,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
+header{background:linear-gradient(135deg,#202c42,#0b111d);border-color:#a98b49}
+.top,.between,.actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.logo{font-size:23px;color:var(--gold);font-weight:bold;margin-top:12px}
+.sub,.muted{font-size:11px;color:var(--muted);line-height:1.8}
 a{color:var(--gold);text-decoration:none}
-button{
- border:0;border-radius:9px;padding:11px 13px;
- background:var(--gold2);color:#10141c;font-weight:bold;
- cursor:pointer;font-size:12px
-}
-button.secondary{background:#26364c;color:#e6edf6;border:1px solid #3a4d66}
-button:disabled{opacity:.5}
 h2{font-size:17px;color:var(--gold);margin:20px 0 10px}
-h3{font-size:14px;color:var(--gold);margin:8px 0 12px}
+h3{font-size:14px;color:var(--gold);margin:0 0 10px}
+button{border:0;border-radius:8px;padding:11px 14px;background:#c6a34f;color:#10151e;font-weight:bold;cursor:pointer}
+.secondary{background:#293950;color:#fff;border:1px solid #40536c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:12px;padding:13px;min-width:0
-}
-.asset-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.asset-name{font-weight:bold;font-size:13px}
-.price{font-size:23px;font-weight:bold;color:var(--gold);margin:13px 0 5px;overflow-wrap:anywhere}
-.change{font-size:11px;color:var(--muted)}
-.small{font-size:10px;color:var(--muted);line-height:1.8}
-.pill{display:inline-block;padding:5px 8px;border-radius:6px;font-size:10px;background:#26364b;color:#dce8f5}
-.buy{background:#123c2d;color:#72e5aa}
-.sell{background:#491d29;color:#ff9ba7}
-.wait{background:#303746;color:#d0d7e2}
-.warning{background:#493717;color:#ffda7e}
-.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.metric{background:var(--panel2);padding:8px 4px;text-align:center;border-radius:7px;min-width:0}
-.metric span{display:block;color:var(--muted);font-size:9px}
-.metric b{display:block;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
-.signal{
- background:linear-gradient(145deg,#17263a,#0d1421);
- border:1px solid #b49345;border-radius:14px;padding:16px;margin-top:12px
-}
-.signal-title{font-size:17px;color:var(--gold);font-weight:bold}
-.signal-action{font-size:27px;font-weight:bold;margin:12px 0}
-.signal-action.buyText{color:var(--green)}
-.signal-action.sellText{color:var(--red)}
-.signal-action.waitText{color:#d0d7e2}
-.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.signal-cell{background:#0a111d;padding:10px 5px;border-radius:8px;text-align:center}
-.signal-cell span{display:block;font-size:10px;color:var(--muted)}
-.signal-cell b{display:block;margin-top:6px;font-size:13px;overflow-wrap:anywhere}
-.chart{height:360px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#101827}
-.chart iframe{width:100%;height:100%;border:0}
-.news-item{padding:11px;background:var(--panel2);border:1px solid var(--line);border-right:3px solid var(--gold2);border-radius:9px;margin-bottom:8px}
+.price{font-size:25px;color:var(--gold);font-weight:bold;margin:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.metric,.cell{background:#0a1320;border-radius:8px;padding:9px 4px;text-align:center;min-width:0}
+.metric span,.cell span{display:block;font-size:10px;color:var(--muted)}
+.metric b,.cell b{display:block;font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:5px 8px;border-radius:6px;background:#293950;font-size:10px;margin:3px}
+.buy{background:#123d2d;color:#75e6aa}.sell{background:#4a1e2a;color:#ff9eaa}
+.wait{background:#343b49;color:#d5dce7}.high{background:#523b18;color:#ffda78}
+.signal{border-color:#a98b49;background:linear-gradient(145deg,#18273c,#0b121e)}
+.action{font-size:28px;font-weight:bold;margin:12px 0}
+.green{color:var(--green)}.red{color:var(--red)}
+.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.news{background:#0b1421;border:1px solid var(--line);border-right:3px solid var(--gold);padding:10px;border-radius:8px;margin:8px 0}
 .news-title{font-size:12px;font-weight:bold;line-height:1.8}
-.news-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.news-tag{font-size:10px;background:#26364b;padding:4px 7px;border-radius:5px;color:#dce5f2}
-.news-tag.high{background:#513b18;color:#ffd16b}
-.news-tag.medium{background:#293e50;color:#9ed9ff}
-.news-tag.low{background:#283b30;color:#a7e4b5}
-.news-time{font-size:10px;color:var(--muted);margin-top:7px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row button{flex:1}
-.log-item{font-size:11px;color:#cbd5e1;padding:9px 4px;border-bottom:1px solid var(--line);line-height:1.8}
-.footer{text-align:center;color:#65748a;font-size:10px;padding:20px}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
-.good{color:var(--green)}.bad{color:var(--red)}
-@media(max-width:560px){
- .grid{grid-template-columns:1fr}
- .brand{font-size:20px}
- .chart{height:300px}
- .signal-grid{grid-template-columns:repeat(2,1fr)}
-}
+.chart{height:330px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.chart iframe{width:100%;height:100%;border:0}
+.empty{text-align:center;padding:18px;color:var(--muted);font-size:12px;line-height:2}
+.log{font-size:11px;padding:9px;border-bottom:1px solid var(--line);line-height:1.9}
+footer{text-align:center;color:#718097;font-size:10px;padding:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.chart{height:280px}.signal-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<header class="header">
+<main>
+<header>
  <div class="top">
-  <span class="pill">M&S MARKET INTELLIGENCE</span>
+  <span class="tag">M&S MARKET INTELLIGENCE</span>
   <a href="news.html">الأخبار الاقتصادية ←</a>
  </div>
- <div class="brand">AL QOWAA TRADING</div>
- <div class="sub">SMART MARKET ANALYSIS & TRADE SIGNALS</div>
- <div class="status" id="connectionStatus">جاري الاتصال بالأسواق وتحميل البيانات...</div>
- <div class="row" style="margin-top:12px">
-  <button onclick="refreshAll()">↻ تحديث التحليل</button>
-  <button class="secondary" onclick="enableNotifications()">تفعيل التنبيهات</button>
+ <div class="logo">AL QOWAA TRADING</div>
+ <div class="sub">SMART TECHNICAL & ECONOMIC ANALYSIS</div>
+ <div class="muted" id="status">جاري تشغيل محرك التداول...</div>
+ <div class="actions" style="margin-top:12px">
+  <button onclick="refreshAll()">تحديث الأسعار والتحليل</button>
+  <button class="secondary" onclick="enableAlerts()">تفعيل التنبيهات</button>
  </div>
 </header>
 
-<h2>أسعار الأسواق المباشرة</h2>
-<div class="grid" id="marketGrid">
- <div class="card empty">جاري تحميل الأسعار...</div>
-</div>
+<h2>أسعار الأسواق</h2>
+<div class="grid" id="markets"><div class="empty">جاري التحميل...</div></div>
 
 <h2>أفضل فرصة تداول</h2>
-<div class="signal" id="bestSignal">
- <div class="signal-title">محرك اختيار الصفقات</div>
- <div class="empty">جاري تحليل الأسواق والأخبار...</div>
-</div>
+<section class="card signal" id="best">
+ <h3>محرك اختيار الصفقات</h3>
+ <div class="empty">جاري تحليل البيانات...</div>
+</section>
 
-<h2>نتائج التحليل الفني</h2>
-<div class="grid" id="analysisGrid">
- <div class="card empty">جاري حساب المؤشرات...</div>
-</div>
+<h2>التحليل الفني</h2>
+<div class="grid" id="analyses"><div class="empty">جاري الحساب...</div></div>
 
-<h2>الرسوم البيانية - إطار 15 دقيقة</h2>
+<h2>الرسوم البيانية - 15 دقيقة</h2>
 <div class="grid">
- <div class="card">
-  <h3>الذهب XAU/USD</h3>
-  <div class="chart"><iframe title="Gold chart" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080b12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe></div>
- </div>
- <div class="card">
-  <h3>NASDAQ 100</h3>
-  <div class="chart"><iframe title="Nasdaq chart" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3ANDX&interval=15&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080b12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe></div>
- </div>
- <div class="card">
-  <h3>EUR/USD</h3>
-  <div class="chart"><iframe title="EURUSD chart" src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=15&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080b12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe></div>
- </div>
- <div class="card">
-  <h3>BITCOIN / USD</h3>
-  <div class="chart"><iframe title="Bitcoin chart" src="https://s.tradingview.com/widgetembed/?symbol=COINBASE%3ABTCUSD&interval=15&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080b12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe></div>
- </div>
+ <section class="card"><h3>GOLD XAU/USD</h3><div class="chart"><iframe title="Gold" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&theme=dark&style=1&locale=en"></iframe></div></section>
+ <section class="card"><h3>NASDAQ 100</h3><div class="chart"><iframe title="Nasdaq" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3ANDX&interval=15&theme=dark&style=1&locale=en"></iframe></div></section>
+ <section class="card"><h3>EUR/USD</h3><div class="chart"><iframe title="EURUSD" src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=15&theme=dark&style=1&locale=en"></iframe></div></section>
+ <section class="card"><h3>BITCOIN USD</h3><div class="chart"><iframe title="Bitcoin" src="https://s.tradingview.com/widgetembed/?symbol=COINBASE%3ABTCUSD&interval=15&theme=dark&style=1&locale=en"></iframe></div></section>
 </div>
 
-<h2>الأخبار الاقتصادية وتأثيرها</h2>
-<div class="card">
- <div class="row" style="justify-content:space-between">
-  <span class="asset-name">Economic News Filter</span>
-  <a href="news.html">عرض كل الأخبار</a>
- </div>
- <div class="small" id="newsStatus">جاري تحميل الأخبار...</div>
- <div id="newsPreview" style="margin-top:12px">
-  <div class="empty">جاري الاتصال بمصدر الأخبار...</div>
- </div>
-</div>
+<h2>فلتر الأخبار الاقتصادية</h2>
+<section class="card">
+ <div class="between"><b>Economic News Filter</b><a href="news.html">كل الأخبار</a></div>
+ <div class="muted" id="newsStatus">جاري الاتصال...</div>
+ <div id="newsList"><div class="empty">جاري تحميل الأخبار...</div></div>
+</section>
 
-<h2>سجل الصفقات</h2>
-<div class="card">
- <div class="row">
-  <button onclick="clearLog()" class="secondary">مسح السجل</button>
+<h2>سجل الإشارات</h2>
+<section class="card">
+ <div class="actions">
   <button onclick="exportLog()">تصدير السجل</button>
+  <button class="secondary" onclick="clearLog()">مسح السجل</button>
  </div>
- <div id="tradeLog" style="margin-top:10px"></div>
-</div>
+ <div id="history"></div>
+</section>
 
-<div class="footer">
- AL QOWAA TRADING © 2026<br>
- Technical analysis is not a guarantee of future results.
-</div>
-</div>
+<footer>AL QOWAA TRADING © 2026<br>التحليل لا يضمن الأرباح ولا ينفذ صفقات تلقائياً</footer>
+</main>
 
 <script>
 "use strict";
 
-/* إعدادات النظام */
-const NEWS_API="https://raspy-leaf-28e2.alqowaa123.workers.dev/api/news";
-const GOLD_API="https://api.gold-api.com/price/";
-const YAHOO_PROXY="https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/";
-
+const NEWS_URL="https://raspy-leaf-28e2.alqowaa123.workers.dev/api/news";
+const PROXY="https://corsproxy.io/?url=";
 const ASSETS=[
- {id:"XAUUSD",name:"الذهب XAU/USD",symbol:"GC=F",gold:"XAU",digits:2},
- {id:"NDX",name:"NASDAQ 100",symbol:"^NDX",digits:2},
+ {id:"GOLD",name:"الذهب XAU/USD",symbol:"GC=F",digits:2},
+ {id:"NASDAQ",name:"NASDAQ 100",symbol:"^NDX",digits:2},
  {id:"EURUSD",name:"EUR/USD",symbol:"EURUSD=X",digits:5},
- {id:"BTCUSD",name:"BITCOIN / USD",symbol:"BTC-USD",gold:"BTC",digits:2}
+ {id:"BTC",name:"BITCOIN USD",symbol:"BTC-USD",digits:2}
 ];
 
-const marketData={};
-let newsEvents=[];
-let currentBest=null;
-let lastAlert="";
-let notificationReady=false;
+let market={},events=[],bestTrade=null,alertPermission=false;
 
-function number(v,d=2){
- const n=Number(v);
- return Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function json(url){
+ const r=await fetch(url,{cache:"no-store"});
+ if(!r.ok)throw Error("HTTP "+r.status);
+ return r.json();
 }
 
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function setStatus(message){
- document.getElementById("connectionStatus").textContent=message;
-}
-
-async function fetchJSON(url){
- const response=await fetch(url,{cache:"no-store"});
- if(!response.ok)throw new Error("HTTP "+response.status);
- return response.json();
-}
-
-/* جلب بيانات الشموع */
-async function getYahooCandles(asset){
- const url=YAHOO_PROXY+encodeURIComponent(asset.symbol)+"?range=5d&interval=15m";
- const data=await fetchJSON(url);
- const result=data.chart&&data.chart.result&&data.chart.result[0];
- if(!result)throw new Error("لا توجد بيانات سعرية");
-
- const q=result.indicators.quote[0];
- const candles=[];
- for(let i=0;i<result.timestamp.length;i++){
-  const close=q.close[i];
-  const high=q.high[i];
-  const low=q.low[i];
-  if(close!=null&&high!=null&&low!=null){
-   candles.push({
-    time:result.timestamp[i]*1000,
-    close:Number(close),
-    high:Number(high),
-    low:Number(low),
-    open:Number(q.open[i]??close)
-   });
+async function yahoo(symbol){
+ const target="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=5d&interval=15m";
+ let data;
+ try{data=await json(PROXY+encodeURIComponent(target));}
+ catch(e){data=await json(target);}
+ const r=data.chart?.result?.[0];
+ if(!r)throw Error("مصدر الشموع لم يرجع بيانات");
+ const q=r.indicators.quote[0],out=[];
+ for(let i=0;i<r.timestamp.length;i++){
+  if(q.close[i]!=null&&q.high[i]!=null&&q.low[i]!=null){
+   out.push({close:+q.close[i],high:+q.high[i],low:+q.low[i],open:+(q.open[i]??q.close[i]),time:r.timestamp[i]*1000});
   }
  }
- if(candles.length<25)throw new Error("بيانات الشموع غير كافية");
- return candles;
+ if(out.length<30)throw Error("عدد الشموع غير كافٍ");
+ return out;
 }
 
-/* جلب السعر */
-async function getAssetPrice(asset,candles){
- if(asset.gold){
-  try{
-   const data=await fetchJSON(GOLD_API+asset.gold);
-   const p=Number(data.price??data.ask??data.close);
-   if(Number.isFinite(p)&&p>0)return p;
-  }catch(e){}
- }
- return candles[candles.length-1].close;
+function EMA(values,n){
+ const k=2/(n+1);let v=values[0];
+ for(let i=1;i<values.length;i++)v=values[i]*k+v*(1-k);
+ return v;
 }
-
-/* المؤشرات الفنية */
-function ema(values,period){
- const k=2/(period+1);
- let result=values[0];
- for(let i=1;i<values.length;i++)result=values[i]*k+result*(1-k);
- return result;
-}
-
-function rsi(values,period=14){
- if(values.length<=period)return 50;
- let gains=0,losses=0;
- for(let i=values.length-period;i<values.length;i++){
+function RSI(values,n=14){
+ let up=0,down=0;
+ for(let i=values.length-n;i<values.length;i++){
   const diff=values[i]-values[i-1];
-  if(diff>0)gains+=diff;
-  else losses-=diff;
+  if(diff>0)up+=diff;else down-=diff;
  }
- const avgGain=gains/period;
- const avgLoss=losses/period;
- if(avgLoss===0)return 100;
- const rs=avgGain/avgLoss;
- return 100-(100/(1+rs));
+ if(down===0)return 100;
+ return 100-100/(1+(up/n)/(down/n));
 }
-
-function atr(candles,period=14){
- if(candles.length<=period)return 0;
- let total=0;
- for(let i=candles.length-period;i<candles.length;i++){
-  const c=candles[i],prev=candles[i-1];
-  const tr=Math.max(
-   c.high-c.low,
-   Math.abs(c.high-prev.close),
-   Math.abs(c.low-prev.close)
-  );
-  total+=tr;
+function ATR(c,n=14){
+ let sum=0;
+ for(let i=c.length-n;i<c.length;i++){
+  const p=c[i-1],x=c[i];
+  sum+=Math.max(x.high-x.low,Math.abs(x.high-p.close),Math.abs(x.low-p.close));
  }
- return total/period;
+ return sum/n;
+}
+function technical(c){
+ const closes=c.map(x=>x.close);
+ const e9=EMA(closes.slice(-60),9);
+ const e21=EMA(closes.slice(-100),21);
+ const rsi=RSI(closes),atr=ATR(c);
+ const last=closes.at(-1);
+ let score=0,reasons=[];
+ if(e9>e21){score+=35;reasons.push("EMA 9 أعلى من EMA 21");}
+ else{score-=35;reasons.push("EMA 9 أسفل EMA 21");}
+ if(last>e9){score+=15;reasons.push("السعر أعلى EMA 9");}
+ else{score-=15;reasons.push("السعر أسفل EMA 9");}
+ if(rsi>=50&&rsi<=68){score+=20;reasons.push("RSI يدعم الصعود");}
+ else if(rsi>=32&&rsi<50){score-=20;reasons.push("RSI يدعم الهبوط");}
+ else if(rsi>70){score-=10;reasons.push("تشبع شرائي");}
+ else if(rsi<30){score+=10;reasons.push("تشبع بيعي");}
+ return {price:last,e9,e21,rsi,atr,score,direction:score>=50?"BUY":score<=-50?"SELL":"WAIT",reasons};
 }
 
-function analyze(candles){
- const closes=candles.map(c=>c.close);
- const ema9=ema(closes.slice(-60),9);
- const ema21=ema(closes.slice(-100),21);
- const currentRSI=rsi(closes,14);
- const currentATR=atr(candles,14);
- const last=closes[closes.length-1];
-
- let direction="WAIT",score=0,reasons=[];
- if(ema9>ema21){score+=35;reasons.push("EMA 9 أعلى من EMA 21");}
- else if(ema9<ema21){score-=35;reasons.push("EMA 9 أسفل EMA 21");}
-
- if(last>ema9){score+=15;reasons.push("السعر أعلى EMA 9");}
- else if(last<ema9){score-=15;reasons.push("السعر أسفل EMA 9");}
-
- if(currentRSI>=50&&currentRSI<=68){score+=20;reasons.push("RSI يدعم الصعود");}
- else if(currentRSI<50&&currentRSI>=32){score-=20;reasons.push("RSI يدعم الهبوط");}
- else if(currentRSI>70){score-=10;reasons.push("RSI في منطقة تشبع شرائي");}
- else if(currentRSI<30){score+=10;reasons.push("RSI في منطقة تشبع بيعي");}
-
- if(score>=50)direction="BUY";
- else if(score<=-50)direction="SELL";
-
- return {
-  direction,score,ema9,ema21,rsi:currentRSI,atr:currentATR,
-  price:last,reasons
- };
+async function loadAsset(a){
+ try{
+  const candles=await yahoo(a.symbol);
+  market[a.id]={asset:a,candles,tech:technical(candles),error:null};
+ }catch(e){
+  market[a.id]={asset:a,error:e.message};
+ }
 }
 
-/* الأخبار الاقتصادية */
-function impactLevel(value){
- const s=String(value||"").toLowerCase();
- if(s.includes("high")||s.includes("عالي")||s.includes("قوي"))return "high";
- if(s.includes("medium")||s.includes("moderate")||s.includes("متوسط"))return "medium";
- if(s.includes("low")||s.includes("ضعيف"))return "low";
+function impact(e){
+ const x=String(e.impact||"").toLowerCase();
+ if(x.includes("high")||x.includes("عالي")||x.includes("قوي"))return "high";
+ if(x.includes("medium")||x.includes("متوسط"))return "medium";
+ if(x.includes("low")||x.includes("ضعيف"))return "low";
  return "unknown";
 }
-
-function eventDate(e){
+function dateOf(e){
  const d=new Date(e.date||e.datetime||e.time||"");
- return Number.isNaN(d.getTime())?null:d;
+ return isNaN(d.getTime())?null:d;
 }
-
-function eventIsNear(e){
- if(impactLevel(e.impact)!=="high")return false;
- const d=eventDate(e);
- if(!d)return false;
- return Math.abs(d.getTime()-Date.now())<=30*60*1000;
-}
-
-function highImpactNear(){
- return newsEvents.filter(eventIsNear);
+function highNewsNear(){
+ return events.filter(e=>{
+  if(impact(e)!=="high")return false;
+  const d=dateOf(e);
+  return d&&Math.abs(d.getTime()-Date.now())<=30*60000;
+ });
 }
 
 async function loadNews(){
- const status=document.getElementById("newsStatus");
  try{
-  const data=await fetchJSON(NEWS_API);
-  const events=Array.isArray(data)?data:data.events;
-  if(!Array.isArray(events))throw new Error("بيانات الأخبار غير صالحة");
-
-  newsEvents=events;
-  const near=highImpactNear();
-  status.textContent="تم تحميل "+events.length+" خبر | أخبار قوية قريبة: "+near.length;
-
-  const preview=events.slice(0,5);
-  document.getElementById("newsPreview").innerHTML=preview.length?
-   preview.map(e=>{
-    const level=impactLevel(e.impact);
-    const label=level==="high"?"قوي":level==="medium"?"متوسط":level==="low"?"ضعيف":"غير محدد";
-    const d=eventDate(e);
-    return `<div class="news-item">
-     <div class="news-title">${safe(e.event||e.title||"خبر اقتصادي")}</div>
-     <div class="news-meta">
-      <span class="news-tag">${safe(e.currency||"عام")}</span>
-      <span class="news-tag ${level}">التأثير: ${label}</span>
-     </div>
-     <div class="news-time">${d?safe(d.toLocaleString("ar")):"موعد غير محدد"}</div>
-    </div>`;
-   }).join(""):'<div class="empty">لا توجد أخبار متاحة.</div>';
-
-  renderBestSignal();
- }catch(error){
-  status.textContent="تعذر تحميل الأخبار: "+error.message;
-  document.getElementById("newsPreview").innerHTML=
-   '<div class="empty">تعذر الاتصال بمصدر الأخبار. لن يتم اعتبار الأخبار غير المحملة آمنة.</div>';
-  newsEvents=[];
-  renderBestSignal();
- }
-}
-
-/* تحميل وتحليل الأصول */
-async function loadAsset(asset){
- try{
-  const candles=await getYahooCandles(asset);
-  const analysis=analyze(candles);
-  const price=await getAssetPrice(asset,candles);
-  marketData[asset.id]={
-   ...asset,candles,analysis,price,updatedAt:Date.now(),error:null
-  };
- }catch(error){
-  marketData[asset.id]={
-   ...asset,error:error.message,updatedAt:Date.now()
-  };
+  const data=await json(NEWS_URL);
+  events=Array.isArray(data)?data:data.events;
+  if(!Array.isArray(events))throw Error("صيغة الأخبار غير صحيحة");
+  $("newsStatus").textContent="تم تحميل "+events.length+" خبر اقتصادي";
+  $("newsList").innerHTML=events.slice(0,5).map(e=>{
+   const level=impact(e),d=dateOf(e);
+   return `<div class="news">
+    <div class="news-title">${esc(e.event||e.title||"خبر اقتصادي")}</div>
+    <span class="tag">${esc(e.currency||"عام")}</span>
+    <span class="tag ${level==="high"?"high":""}">التأثير: ${level==="high"?"قوي":level==="medium"?"متوسط":level==="low"?"ضعيف":"غير محدد"}</span>
+    <div class="muted">موعد الخبر: ${d?esc(d.toLocaleString("ar")):"غير محدد"}</div>
+   </div>`;
+  }).join("")||'<div class="empty">لا توجد أخبار.</div>';
+ }catch(e){
+  events=null;
+  $("newsStatus").textContent="تعذر تحميل الأخبار؛ تم إيقاف ترشيح الصفقات احتياطياً.";
+  $("newsList").innerHTML='<div class="empty">تعذر الاتصال بمصدر الأخبار. لن يتم افتراض عدم وجود أخبار.</div>';
  }
 }
 
 function renderMarkets(){
- const html=ASSETS.map(asset=>{
-  const d=marketData[asset.id];
-  if(!d||d.error){
-   return `<div class="card">
-    <div class="asset-name">${safe(asset.name)}</div>
-    <div class="price">—</div>
-    <div class="small">تعذر تحميل السعر: ${safe(d?.error||"انتظار البيانات")}</div>
-   </div>`;
-  }
-  return `<div class="card">
-   <div class="asset-head">
-    <span class="asset-name">${safe(asset.name)}</span>
-    <span class="pill">15 MIN</span>
+ $("markets").innerHTML=ASSETS.map(a=>{
+  const d=market[a.id];
+  if(!d||d.error)return `<section class="card"><b>${a.name}</b><div class="price">—</div><div class="muted">${esc(d?.error||"جاري التحميل")}</div></section>`;
+  const t=d.tech;
+  return `<section class="card">
+   <div class="between"><b>${a.name}</b><span class="tag">15 MIN</span></div>
+   <div class="price">${fmt(t.price,a.digits)}</div>
+   <div class="muted">آخر سعر ضمن بيانات الشموع</div>
+   <div class="metrics">
+    <div class="metric"><span>EMA 9</span><b>${fmt(t.e9,a.digits)}</b></div>
+    <div class="metric"><span>EMA 21</span><b>${fmt(t.e21,a.digits)}</b></div>
+    <div class="metric"><span>RSI 14</span><b>${fmt(t.rsi,1)}</b></div>
    </div>
-   <div class="price">${number(d.price,asset.digits)}</div>
-   <div class="change">آخر سعر متاح من مصدر البيانات</div>
-   <div class="metric-grid">
-    <div class="metric"><span>EMA 9</span><b>${number(d.analysis.ema9,asset.digits)}</b></div>
-    <div class="metric"><span>EMA 21</span><b>${number(d.analysis.ema21,asset.digits)}</b></div>
-    <div class="metric"><span>RSI</span><b>${number(d.analysis.rsi,1)}</b></div>
-   </div>
-  </div>`;
+  </section>`;
  }).join("");
- document.getElementById("marketGrid").innerHTML=html;
 }
 
 function renderAnalysis(){
- document.getElementById("analysisGrid").innerHTML=ASSETS.map(asset=>{
-  const d=marketData[asset.id];
-  if(!d||d.error)return `<div class="card"><h3>${safe(asset.name)}</h3><div class="empty">لا توجد بيانات كافية للتحليل.</div></div>`;
-  const a=d.analysis;
-  const cls=a.direction==="BUY"?"buy":a.direction==="SELL"?"sell":"wait";
-  const direction=a.direction==="BUY"?"شراء":a.direction==="SELL"?"بيع":"انتظار";
-  return `<div class="card">
-   <div class="asset-head">
-    <b>${safe(asset.name)}</b>
-    <span class="pill ${cls}">${direction}</span>
+ $("analyses").innerHTML=ASSETS.map(a=>{
+  const d=market[a.id];
+  if(!d||d.error)return `<section class="card"><h3>${a.name}</h3><div class="empty">لا توجد بيانات كافية.</div></section>`;
+  const t=d.tech,cls=t.direction==="BUY"?"buy":t.direction==="SELL"?"sell":"wait";
+  return `<section class="card">
+   <div class="between"><b>${a.name}</b><span class="tag ${cls}">${t.direction}</span></div>
+   <div class="metrics">
+    <div class="metric"><span>RSI</span><b>${fmt(t.rsi,1)}</b></div>
+    <div class="metric"><span>ATR</span><b>${fmt(t.atr,a.digits)}</b></div>
+    <div class="metric"><span>النقاط</span><b>${t.score}</b></div>
    </div>
-   <div class="metric-grid">
-    <div class="metric"><span>RSI 14</span><b>${number(a.rsi,1)}</b></div>
-    <div class="metric"><span>ATR 14</span><b>${number(a.atr,asset.digits)}</b></div>
-    <div class="metric"><span>قوة الإشارة</span><b>${Math.abs(a.score)}%</b></div>
-   </div>
-   <div class="small" style="margin-top:10px">${a.reasons.map(safe).join(" • ")||"لا يوجد توافق فني كافٍ"}</div>
-  </div>`;
+   <div class="muted">${t.reasons.map(esc).join(" • ")}</div>
+  </section>`;
  }).join("");
 }
 
-/* اختيار أفضل فرصة */
-function renderBestSignal(){
- const box=document.getElementById("bestSignal");
- const near=highImpactNear();
-
- if(near.length){
-  const names=near.slice(0,3).map(e=>e.event||e.title||"خبر قوي").join("، ");
-  box.innerHTML=`
-   <div class="signal-title">توقف مؤقت بسبب الأخبار الاقتصادية</div>
-   <div class="signal-action waitText">WAIT / انتظار</div>
-   <div class="small">يوجد خبر قوي ضمن 30 دقيقة قبل أو بعد موعده. تم إيقاف ترشيح الصفقات مؤقتاً.</div>
-   <div class="news-item" style="margin-top:12px">${safe(names)}</div>`;
-  currentBest=null;
+function renderBest(){
+ const box=$("best");
+ if(events===null){
+  bestTrade=null;
+  box.innerHTML='<h3>انتظار - تعذر التحقق من الأخبار</h3><div class="action">WAIT</div><div class="muted">مصدر الأخبار غير متاح. لن نرشح صفقة قبل التحقق من الأخبار.</div>';
   return;
  }
-
- const candidates=ASSETS
-  .map(asset=>({asset,data:marketData[asset.id]}))
-  .filter(x=>x.data&&!x.data.error&&x.data.analysis&&x.data.analysis.direction!=="WAIT")
-  .sort((a,b)=>Math.abs(b.data.analysis.score)-Math.abs(a.data.analysis.score));
-
- if(!candidates.length){
-  box.innerHTML=`
-   <div class="signal-title">لا توجد صفقة مستوفية للشروط</div>
-   <div class="signal-action waitText">WAIT / انتظار</div>
-   <div class="small">ينتظر النظام توافق المؤشرات الفنية. لا يتم إنشاء صفقة عند غياب الإشارة.</div>`;
-  currentBest=null;
+ const blocked=highNewsNear();
+ if(blocked.length){
+  bestTrade=null;
+  box.innerHTML='<h3>حظر التداول مؤقتاً</h3><div class="action">WAIT</div><div class="muted">يوجد خبر قوي ضمن 30 دقيقة قبل موعده أو بعده. انتظر حتى انتهاء فترة التأثير.</div>'+blocked.slice(0,3).map(e=>`<div class="news">${esc(e.event||e.title||"خبر قوي")}</div>`).join("");
   return;
  }
-
- const best=candidates[0];
- const a=best.data.analysis;
- const buy=a.direction==="BUY";
- const risk=a.atr*1.5;
- const entry=best.data.price;
- const sl=buy?entry-risk:entry+risk;
- const tp1=buy?entry+risk:entry-risk;
- const tp2=buy?entry+risk*2:entry-risk*2;
- const confidence=Math.min(95,Math.abs(a.score)+35);
-
- currentBest={
-  asset:best.asset.id,name:best.asset.name,direction:a.direction,
-  entry,sl,tp1,tp2,confidence,time:new Date().toISOString()
- };
-
+ const list=ASSETS.map(a=>({asset:a,data:market[a.id]}))
+  .filter(x=>x.data&&!x.data.error&&x.data.tech.direction!=="WAIT")
+  .sort((a,b)=>Math.abs(b.data.tech.score)-Math.abs(a.data.tech.score));
+ if(!list.length){
+  bestTrade=null;
+  box.innerHTML='<h3>لا توجد فرصة مستوفية للشروط</h3><div class="action">WAIT</div><div class="muted">لا يوجد توافق فني كافٍ حالياً. لا توجد صفقة الآن.</div>';
+  return;
+ }
+ const x=list[0],t=x.data.tech,buy=t.direction==="BUY",risk=t.atr*1.5,entry=t.price;
+ bestTrade={name:x.asset.name,id:x.asset.id,direction:t.direction,entry,sl:buy?entry-risk:entry+risk,tp1:buy?entry+risk:entry-risk,tp2:buy?entry+2*risk:entry-2*risk,score:t.score};
  box.innerHTML=`
-  <div class="signal-title">أفضل فرصة حسب التحليل الحالي</div>
-  <div class="asset-name" style="margin-top:12px">${safe(best.asset.name)}</div>
-  <div class="signal-action ${buy?"buyText":"sellText"}">${buy?"BUY / شراء":"SELL / بيع"}</div>
-  <div class="row">
-   <span class="pill ${buy?"buy":"sell"}">${buy?"اتجاه صاعد":"اتجاه هابط"}</span>
-   <span class="pill">قوة الإشارة: ${confidence}%</span>
-   <span class="pill">إطار 15 دقيقة</span>
-  </div>
+  <h3>أفضل فرصة حسب البيانات المتاحة</h3>
+  <b>${x.asset.name}</b>
+  <div class="action ${buy?"green":"red"}">${t.direction}</div>
+  <span class="tag ${buy?"buy":"sell"}">قوة التوافق الفني ${Math.abs(t.score)} / 100</span>
+  <span class="tag">إطار 15 دقيقة</span>
   <div class="signal-grid">
-   <div class="signal-cell"><span>سعر الدخول التقريبي</span><b>${number(entry,best.asset.digits)}</b></div>
-   <div class="signal-cell"><span>وقف الخسارة</span><b>${number(sl,best.asset.digits)}</b></div>
-   <div class="signal-cell"><span>الهدف الأول</span><b>${number(tp1,best.asset.digits)}</b></div>
-   <div class="signal-cell"><span>الهدف الثاني</span><b>${number(tp2,best.asset.digits)}</b></div>
-   <div class="signal-cell"><span>RSI 14</span><b>${number(a.rsi,1)}</b></div>
-   <div class="signal-cell"><span>ATR 14</span><b>${number(a.atr,best.asset.digits)}</b></div>
+   <div class="cell"><span>الدخول التقريبي</span><b>${fmt(entry,x.asset.digits)}</b></div>
+   <div class="cell"><span>وقف الخسارة</span><b>${fmt(bestTrade.sl,x.asset.digits)}</b></div>
+   <div class="cell"><span>الهدف الأول</span><b>${fmt(bestTrade.tp1,x.asset.digits)}</b></div>
+   <div class="cell"><span>الهدف الثاني</span><b>${fmt(bestTrade.tp2,x.asset.digits)}</b></div>
+   <div class="cell"><span>RSI 14</span><b>${fmt(t.rsi,1)}</b></div>
+   <div class="cell"><span>ATR 14</span><b>${fmt(t.atr,x.asset.digits)}</b></div>
   </div>
-  <div class="small" style="margin-top:12px">أسباب الترشيح: ${a.reasons.map(safe).join(" • ")}</div>
-  <div class="small" style="margin-top:8px">هذه إشارة تحليلية وليست ضماناً للربح. تحقق من السبريد والتنفيذ وإدارة المخاطر قبل أي قرار.</div>
-  <button style="width:100%;margin-top:13px" onclick="saveCurrentTrade()">＋ إضافة الإشارة إلى سجل الصفقات</button>`;
-
- if(currentBest){
-  const key=currentBest.asset+currentBest.direction;
-  if(lastAlert!==key){
-   lastAlert=key;
-   playBeep();
-  }
- }
+  <div class="muted">أسباب الترشيح: ${t.reasons.map(esc).join(" • ")}</div>
+  <div class="muted">الأسعار تقديرية من بيانات الشموع وليست أسعار تنفيذ مضمونة. تحقق من السبريد وحجم العقد قبل اتخاذ القرار.</div>
+  <button style="width:100%;margin-top:12px" onclick="saveTrade()">حفظ الإشارة في السجل</button>`;
 }
 
-/* سجل الصفقات */
-function getLog(){
- try{return JSON.parse(localStorage.getItem("alqowaa_trade_log")||"[]");}
- catch(e){return [];}
+function getHistory(){
+ try{return JSON.parse(localStorage.getItem("alqowaa_history")||"[]");}catch(e){return [];}
 }
-
-function saveCurrentTrade(){
- if(!currentBest)return;
- const log=getLog();
- log.unshift({...currentBest,savedAt:new Date().toISOString()});
- localStorage.setItem("alqowaa_trade_log",JSON.stringify(log.slice(0,100)));
- renderLog();
- alert("تمت إضافة الإشارة إلى سجل الصفقات.");
+function saveTrade(){
+ if(!bestTrade)return;
+ const h=getHistory();
+ h.unshift({...bestTrade,date:new Date().toISOString()});
+ localStorage.setItem("alqowaa_history",JSON.stringify(h.slice(0,100)));
+ renderHistory();
+ alert("تم حفظ الإشارة.");
 }
-
-function renderLog(){
- const log=getLog();
- const el=document.getElementById("tradeLog");
- if(!log.length){
-  el.innerHTML='<div class="empty">لا توجد صفقات محفوظة حتى الآن.</div>';
-  return;
- }
- el.innerHTML=log.map(item=>`
-  <div class="log-item">
-   <b>${safe(item.name)}</b> —
-   <span class="${item.direction==="BUY"?"good":"bad"}">${safe(item.direction)}</span><br>
-   الدخول: ${number(item.entry)} |
-   وقف الخسارة: ${number(item.sl)} |
-   الهدف: ${number(item.tp1)}<br>
-   <span class="small">${safe(new Date(item.savedAt).toLocaleString("ar"))}</span>
-  </div>`).join("");
+function renderHistory(){
+ const h=getHistory();
+ $("history").innerHTML=h.length?h.map(x=>`<div class="log"><b>${esc(x.name)}</b> — ${esc(x.direction)}<br>دخول ${fmt(x.entry)} | وقف ${fmt(x.sl)} | هدف ${fmt(x.tp1)}<br><span class="muted">${esc(new Date(x.date).toLocaleString("ar"))}</span></div>`).join(""):'<div class="empty">لا توجد إشارات محفوظة.</div>';
 }
-
 function clearLog(){
- if(!confirm("هل تريد مسح سجل الصفقات؟"))return;
- localStorage.removeItem("alqowaa_trade_log");
- renderLog();
+ if(confirm("هل تريد مسح السجل؟")){localStorage.removeItem("alqowaa_history");renderHistory();}
 }
-
 function exportLog(){
- const blob=new Blob([JSON.stringify(getLog(),null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="alqowaa-trades.json";a.click();
- URL.revokeObjectURL(url);
+ const blob=new Blob([JSON.stringify(getHistory(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="alqowaa-history.json";a.click();URL.revokeObjectURL(url);
 }
-
-/* التنبيهات */
-function playBeep(){
- try{
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext)return;
-  const ctx=new AudioContext();
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.connect(gain);gain.connect(ctx.destination);
-  oscillator.frequency.value=850;
-  gain.gain.value=0.08;
-  oscillator.start();
-  oscillator.stop(ctx.currentTime+0.2);
- }catch(e){}
+async function enableAlerts(){
+ if(!("Notification" in window)){alert("المتصفح لا يدعم التنبيهات.");return;}
+ const p=await Notification.requestPermission();
+ alertPermission=p==="granted";
+ alert(alertPermission?"تم تفعيل التنبيهات.":"لم يتم السماح بالتنبيهات.");
 }
-
-async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("المتصفح لا يدعم الإشعارات.");
-  return;
- }
- const permission=await Notification.requestPermission();
- notificationReady=permission==="granted";
- alert(notificationReady?"تم تفعيل الإشعارات.":"لم يتم السماح بالإشعارات.");
-}
-
-/* تحديث شامل */
 async function refreshAll(){
- setStatus("جاري تحديث الأسعار وتحليل الأسواق...");
+ $("status").textContent="جاري تحديث بيانات الأسواق...";
  await Promise.all(ASSETS.map(loadAsset));
  renderMarkets();
  renderAnalysis();
- renderBestSignal();
-
- const good=ASSETS.filter(a=>marketData[a.id]&&!marketData[a.id].error).length;
- setStatus("تم تحديث "+good+" من "+ASSETS.length+" أسواق | آخر تحديث: "+new Date().toLocaleTimeString("ar"));
-
- if(notificationReady&&currentBest){
-  const key=currentBest.asset+currentBest.direction;
-  if(key!==window.lastNotified){
-   new Notification("AL QOWAA TRADING",{
-    body:currentBest.name+" — "+currentBest.direction+" — قوة الإشارة "+currentBest.confidence+"%"
-   });
-   window.lastNotified=key;
+ renderBest();
+ const count=ASSETS.filter(a=>market[a.id]&&!market[a.id].error).length;
+ $("status").textContent="تم تحميل بيانات "+count+" من "+ASSETS.length+" أسواق | "+new Date().toLocaleTimeString("ar");
+ if(alertPermission&&bestTrade){
+  const key=bestTrade.id+bestTrade.direction;
+  if(window.lastAlert!==key){
+   new Notification("AL QOWAA TRADING",{body:bestTrade.name+" — "+bestTrade.direction});
+   window.lastAlert=key;
   }
  }
 }
-
 async function start(){
- renderLog();
+ renderHistory();
  await loadNews();
  await refreshAll();
 }
-
 start();
 setInterval(refreshAll,60000);
-setInterval(loadNews,60000);
+setInterval(async()=>{await loadNews();renderBest();},60000);
 </script>
 </body>
 </html>
