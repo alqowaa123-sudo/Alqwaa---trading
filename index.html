@@ -73,7 +73,7 @@ a{color:var(--gold2);text-decoration:none}
 <h2>توصيات BUY / SELL والنسب</h2>
 <p class="signal-note">
 تحليل فني من شموع مكتملة على فترتي 15 دقيقة وساعة، باستخدام EMA 9/21 وRSI والزخم وتأكيد حركة السعر.
-النسب مقياس لاتجاه المؤشرات وليست احتمال ربح أو ضماناً. لا تظهر مستويات الصفقة إلا عند تحقق شروط الاتجاه والتأكيد.
+النسب مقياس لاتجاه المؤشرات وليست احتمال ربح أو ضماناً. يتم إيقاف الإشارة عند قدم السعر أو الشموع، أو ضعف شمعة التأكيد، أو ابتعاد السعر عن نقطة الدخول.
 </p>
 <section class="signal-grid" id="signals">
 <article class="signal-card" id="signal-GOLD"><div class="signal-head"><span>الذهب XAU/USD</span><span class="signal-state wait">انتظار</span></div><div class="signal-detail">جاري تحليل الشموع...</div></article>
@@ -176,6 +176,40 @@ function calculateRSI(values,period=14){
  if(avgLoss===0)return avgGain===0?50:100;
  return 100-(100/(1+avgGain/avgLoss));
 }
+function parseMarketTime(value){
+ if(value===undefined||value===null||value==="")return NaN;
+ if(typeof value==="number"||(typeof value==="string"&&/^\d+(\.\d+)?$/.test(value))){
+  const n=Number(value);
+  return n<1000000000000?n*1000:n;
+ }
+ const parsed=Date.parse(value);
+ return Number.isFinite(parsed)?parsed:NaN;
+}
+function validateTickFreshness(tick){
+ if(tick.stale===true)throw new Error("السعر معلّم بأنه قديم من مزود البيانات");
+ const marketState=String(tick.marketState||"").toLowerCase();
+ if(["closed","close","halted"].includes(marketState))throw new Error("السوق مغلق؛ لا تصدر توصية جديدة");
+ if(tick.quoteAgeSeconds!==undefined&&tick.quoteAgeSeconds!==null&&tick.quoteAgeSeconds!==""){
+  const age=Number(tick.quoteAgeSeconds);
+  if(!Number.isFinite(age)||age<0||age>180)throw new Error("عمر السعر يتجاوز 3 دقائق أو غير صالح");
+  return;
+ }
+ const stamp=parseMarketTime(tick.timestamp);
+ if(!Number.isFinite(stamp))throw new Error("لا يمكن التحقق من حداثة السعر؛ لا توجد علامة وقت موثوقة");
+ const age=(Date.now()-stamp)/1000;
+ if(age < -30 || age > 180)throw new Error("السعر قديم أو توقيته غير صحيح");
+}
+function validateCandleFreshness(bars,interval){
+ if(!bars.length)throw new Error("لا توجد شموع مكتملة");
+ const lastTime=parseMarketTime(bars[bars.length-1].time);
+ if(!Number.isFinite(lastTime))throw new Error("توقيت آخر شمعة غير صالح");
+ const ageMinutes=(Date.now()-lastTime)/60000;
+ const maxAge=interval==="15m"?45:150;
+ if(ageMinutes < -2 || ageMinutes > maxAge){
+  throw new Error("بيانات شموع "+interval+" قديمة؛ تم إيقاف الإشارة حفاظاً على الدقة");
+ }
+}
+
 async function getCandles(symbol,interval){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{
@@ -231,7 +265,7 @@ function buildLevels(direction,entry,bars,atr,digits){
   stop=Math.max(swingHigh,entry+atr*1.2);
   risk=stop-entry;
  }
- if(!Number.isFinite(risk)||risk<=0||risk/entry>0.05)return null;
+ if(!Number.isFinite(risk)||risk<=0||risk/entry>0.05||risk>atr*3)return null;
  const tp1=direction==="BUY"?entry+risk*1.5:entry-risk*1.5;
  const tp2=direction==="BUY"?entry+risk*2:entry-risk*2;
  if(direction==="BUY"&&(stop>=entry||tp1<=entry||tp2<=tp1))return null;
@@ -270,20 +304,28 @@ async function analyzeAsset(asset){
   const [shortBars,longBars,tick]=await Promise.all([
    getCandles(asset.symbol,"15m"),getCandles(asset.symbol,"1h"),getTick(asset.symbol)
   ]);
+  validateTickFreshness(tick);
+  validateCandleFreshness(shortBars,"15m");
+  validateCandleFreshness(longBars,"1h");
   const s=calculateTimeframe(shortBars),l=calculateTimeframe(longBars);
   const total=s.score+l.score;
   /* Keep the original directional percentage calculation; it is not a win probability. */
   const buy=Math.max(0,Math.min(100,Math.round(50+total*6.25)));
   const sell=100-buy;
   const last=s.bars[s.bars.length-1],prev=s.bars[s.bars.length-2];
-  const bullishBreak=last.close>prev.high&&last.close>last.open;
-  const bearishBreak=last.close<prev.low&&last.close<last.open;
+  const candleBody=Math.abs(last.close-last.open);
+  const candleRange=last.high-last.low;
+  const candleQuality=candleBody>=s.atr*0.25&&candleRange<=s.atr*2.5;
+  const bullishBreak=candleQuality&&last.close>prev.high&&last.close>last.open;
+  const bearishBreak=candleQuality&&last.close<prev.low&&last.close<last.open;
   const alignedBuy=s.score>=3&&l.score>=3&&s.rsi<68&&l.rsi<70;
   const alignedSell=s.score<=-3&&l.score<=-3&&s.rsi>32&&l.rsi>30;
+  const livePrice=Number(tick.mid);
+  const entryNotChasing=Number.isFinite(livePrice)&&Math.abs(livePrice-last.close)<=s.atr*0.5;
   let state="WAIT",reason="لا يوجد توافق كافٍ بين الفترتين أو لا يوجد تأكيد سعري";
-  if(alignedBuy&&bullishBreak&&buy>=62){
+  if(alignedBuy&&bullishBreak&&buy>=62&&entryNotChasing){
    state="BUY";reason="اتجاه صاعد متوافق مع تأكيد إغلاق الشمعة";
-  }else if(alignedSell&&bearishBreak&&sell>=62){
+  }else if(alignedSell&&bearishBreak&&sell>=62&&entryNotChasing){
    state="SELL";reason="اتجاه هابط متوافق مع تأكيد إغلاق الشمعة";
   }
   let levels=null;
@@ -293,8 +335,10 @@ async function analyzeAsset(asset){
    if(!levels){state="WAIT";reason="تم إلغاء الإشارة: وقف الخسارة أو نسبة المخاطرة غير صالحين";}
   }
   if(state==="WAIT"&&reason==="لا يوجد توافق كافٍ بين الفترتين أو لا يوجد تأكيد سعري"){
-   if(s.score>=3&&l.score>=3&&!bullishBreak)reason="الاتجاه صاعد لكن لا يوجد اختراق سعري مؤكد";
-   else if(s.score<=-3&&l.score<=-3&&!bearishBreak)reason="الاتجاه هابط لكن لا يوجد كسر سعري مؤكد";
+   if(!entryNotChasing)reason="السعر ابتعد عن شمعة التأكيد؛ لا نلاحق الحركة";
+   else if(s.score>=3&&l.score>=3&&!bullishBreak)reason="الاتجاه صاعد لكن لا يوجد اختراق سعري مؤكد بشمعة قوية";
+   else if(s.score<=-3&&l.score<=-3&&!bearishBreak)reason="الاتجاه هابط لكن لا يوجد كسر سعري مؤكد بشمعة قوية";
+   else if(!candleQuality)reason="شمعة التأكيد ضعيفة أو متضخمة؛ انتظار";
   }
   renderSignal(asset,s,l,buy,sell,state,reason,levels);
  }catch(error){
