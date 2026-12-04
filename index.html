@@ -9,92 +9,203 @@
 
 <style>
 :root{
---bg:#030711;--panel:#050b20;--border:#26334d;
---gold:#b18a24;--gold2:#d0aa45;--muted:#8792a8;
---green:#36c98b;--red:#f07878
+--bg:#030711;
+--panel:#050b20;
+--border:#26334d;
+--gold:#b18a24;
+--gold2:#d0aa45;
+--muted:#8792a8;
+--green:#36c98b;
+--red:#f07878;
 }
 *{box-sizing:border-box}
 body{
-margin:0;padding:16px;background:var(--bg);color:#f5f7fb;
-font-family:Arial,Tahoma,sans-serif
+margin:0;
+padding:16px;
+background:var(--bg);
+color:#f5f7fb;
+font-family:Arial,Tahoma,sans-serif;
 }
 .container{max-width:760px;margin:10px auto 30px}
 .header{
-background:var(--panel);border:1px solid var(--border);
-border-radius:22px;padding:38px 22px 26px;
-margin-bottom:34px;text-align:center;min-height:250px
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:22px;
+padding:38px 22px 26px;
+margin-bottom:34px;
+text-align:center;
+min-height:250px;
 }
 .logo{
-color:var(--gold);font-size:clamp(25px,6vw,42px);
-font-weight:800;letter-spacing:.5px
+color:var(--gold);
+font-size:clamp(25px,6vw,42px);
+font-weight:800;
+letter-spacing:.5px;
 }
-.sub{font-size:clamp(17px,4vw,25px);margin-top:38px;color:#f2f3f7}
+.sub{
+font-size:clamp(17px,4vw,25px);
+margin-top:38px;
+color:#f2f3f7;
+}
 button{
-border:0;border-radius:14px;background:#805600;color:#fff;
-padding:16px 23px;font-size:17px;font-weight:bold;
-margin-top:28px;cursor:pointer
+border:0;
+border-radius:14px;
+background:#805600;
+color:#fff;
+padding:16px 23px;
+font-size:17px;
+font-weight:bold;
+margin-top:28px;
+cursor:pointer;
 }
 button:disabled{opacity:.65;cursor:wait}
-.status{font-size:15px;color:var(--muted);margin-top:22px;min-height:22px}
+.status{
+font-size:15px;
+color:var(--muted);
+margin-top:22px;
+min-height:22px;
+}
 h2{
-font-size:clamp(24px,5vw,34px);color:var(--gold);
-margin:36px 0 26px
+font-size:clamp(24px,5vw,34px);
+color:var(--gold);
+margin:36px 0 26px;
 }
-.markets{display:grid;grid-template-columns:1fr;gap:38px}
+.markets{
+display:grid;
+grid-template-columns:1fr;
+gap:22px;
+}
 .card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:22px;min-height:235px;padding:30px 25px;
-display:flex;flex-direction:column;justify-content:space-between
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:22px;
+min-height:210px;
+padding:30px 25px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
 }
-.asset-name{font-size:25px;font-weight:bold;text-align:right}
+.asset-name{
+font-size:25px;
+font-weight:bold;
+text-align:right;
+}
 .price{
-color:var(--gold);font-size:clamp(30px,7vw,42px);
-font-weight:bold;text-align:right;direction:ltr;
-min-height:52px;margin:22px 0
+color:var(--gold);
+font-size:clamp(30px,7vw,42px);
+font-weight:bold;
+text-align:right;
+direction:ltr;
+min-height:52px;
+margin:22px 0;
 }
-.meta{color:var(--muted);font-size:16px;text-align:right;line-height:1.8}
+.meta{
+color:var(--muted);
+font-size:16px;
+text-align:right;
+line-height:1.8;
+}
 .meta.error{color:#e08a8a}
 .change{font-size:14px;margin-top:5px}
-.up{color:var(--green)}.down{color:var(--red)}
-.links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:28px 0}
+.up{color:var(--green)}
+.down{color:var(--red)}
+.links{
+display:flex;
+justify-content:center;
+gap:22px;
+flex-wrap:wrap;
+margin:28px 0;
+}
 a{color:var(--gold2);text-decoration:none}
-.footer{text-align:center;color:#657189;font-size:12px;padding:18px}
+.footer{
+text-align:center;
+color:#657189;
+font-size:12px;
+padding:18px;
+}
 
 /* BUY SELL */
-.signal-note{color:var(--muted);font-size:13px;line-height:1.8;margin:-12px 0 20px}
-.signal-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.signal-note{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+margin:-12px 0 20px;
+}
+.signal-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:16px;
+}
 .signal-card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:18px;padding:20px
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+padding:20px;
 }
 .signal-head{
-display:flex;justify-content:space-between;gap:12px;
-align-items:center;font-size:19px;font-weight:bold
+display:flex;
+justify-content:space-between;
+gap:12px;
+align-items:center;
+font-size:19px;
+font-weight:bold;
 }
 .signal-state{
-font-weight:bold;padding:8px 14px;border-radius:10px;
-background:#26334d;color:#d9deea;white-space:nowrap
+font-weight:bold;
+padding:8px 14px;
+border-radius:10px;
+background:#26334d;
+color:#d9deea;
+white-space:nowrap;
 }
-.signal-state.buy{background:#103d30;color:#58e0a8}
-.signal-state.sell{background:#492323;color:#ff9999}
-.signal-state.wait{background:#383323;color:#e8d18a}
-.signal-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.signal-state.buy{
+background:#103d30;
+color:#58e0a8;
+}
+.signal-state.sell{
+background:#492323;
+color:#ff9999;
+}
+.signal-state.wait{
+background:#383323;
+color:#e8d18a;
+}
+.signal-bars{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
 .signal-track{
-height:9px;border-radius:8px;background:#1b263b;
-overflow:hidden;margin-top:8px
+height:9px;
+border-radius:8px;
+background:#1b263b;
+overflow:hidden;
+margin-top:8px;
 }
-.signal-fill{height:100%;width:0;border-radius:8px}
+.signal-fill{
+height:100%;
+width:0;
+border-radius:8px;
+}
 .signal-fill.buy{background:var(--green)}
 .signal-fill.sell{background:var(--red)}
 .signal-percent{
-font-size:20px;font-weight:bold;direction:ltr;display:inline-block
+font-size:20px;
+font-weight:bold;
+direction:ltr;
+display:inline-block;
 }
-.signal-detail{color:var(--muted);font-size:13px;line-height:1.8;margin-top:14px}
-
+.signal-detail{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+margin-top:14px;
+}
 @media(max-width:420px){
 body{padding:12px}
 .header{padding:32px 15px 22px}
-.card{min-height:215px;padding:25px 19px}
+.card{min-height:200px;padding:25px 19px}
 .asset-name{font-size:22px}
 }
 </style>
@@ -106,13 +217,18 @@ body{padding:12px}
 <header class="header">
 <div class="logo">AL QOWAA TRADING</div>
 <div class="sub">M&amp;S MARKET INTELLIGENCE</div>
-<button id="refreshBtn" type="button" onclick="refreshAll()">تحديث الأسعار الآن</button>
-<div class="status" id="status" aria-live="polite">جاري الاتصال بمصدر الأسعار...</div>
+<button id="refreshBtn" type="button" onclick="refreshAll()">
+تحديث الأسعار الآن
+</button>
+<div class="status" id="status" aria-live="polite">
+جاري الاتصال بمصدر الأسعار...
+</div>
 </header>
 
 <h2>أسعار الأسواق المباشرة</h2>
 
 <section class="markets">
+
 <article class="card" id="GOLD">
 <div class="asset-name">الذهب XAU/USD</div>
 <div class="price">—</div>
@@ -136,12 +252,14 @@ body{padding:12px}
 <div class="price">—</div>
 <div class="meta">جاري جلب السعر...</div>
 </article>
+
 </section>
 
-<h2>توصيات BUY / SELL والنِّسب</h2>
+<h2>توصيات BUY / SELL والنسب</h2>
+
 <p class="signal-note">
-تحليل فني باستخدام شموع 15 دقيقة وساعة مكتملة،
-ومؤشرات EMA 9/21 و RSI والزخم.
+تحليل فني من شموع مكتملة على فترتي 15 دقيقة وساعة،
+باستخدام EMA 9/21 و RSI والزخم.
 النسب مقياس لاتجاه المؤشرات وليست احتمال ربح أو ضماناً.
 </p>
 
@@ -211,7 +329,7 @@ minimumFractionDigits:d,
 maximumFractionDigits:d
 });
 
-/* LIVE PRICE SOURCE - ORIGINAL */
+/* ORIGINAL LIVE PRICE SOURCE */
 async function getTick(symbol){
 const controller=new AbortController();
 const timer=setTimeout(()=>controller.abort(),15000);
@@ -234,14 +352,16 @@ try{
 const body=await response.json();
 detail=body.message||body.error||"";
 }catch(_){}
-throw new Error("HTTP "+response.status+(detail?" — "+detail:""));
+throw new Error("HTTP "+response.status+
+(detail?" — "+detail:""));
 }
 
 const data=await response.json();
 const price=Number(data.mid);
 
-if(!Number.isFinite(price)||price<=0)
+if(!Number.isFinite(price)||price<=0){
 throw new Error("لم يصل سعر صحيح من مزود البيانات");
+}
 
 return data;
 
@@ -263,8 +383,9 @@ let label=(state==="closed"?
 "السوق مغلق — آخر سعر":
 stale?"آخر سعر مسجل":"آخر تحديث")+": "+stamp;
 
-if(Number.isFinite(age))
+if(Number.isFinite(age)){
 label+=" | عمر السعر "+Math.round(age)+" ثانية";
+}
 
 const change=state==="closed"||stale?
 null:Number(data.dayDiffPercent);
@@ -346,20 +467,35 @@ value=values[i]*k+value*(1-k);
 return value;
 }
 
-function rsi(values,period=14){
+function calculateRSI(values,period=14){
+if(values.length<=period){
+throw new Error("بيانات RSI غير كافية");
+}
+
 let gains=0;
 let losses=0;
 
-for(let i=values.length-period;i<values.length;i++){
+for(let i=1;i<=period;i++){
 const diff=values[i]-values[i-1];
-
-if(diff>0)gains+=diff;
-else losses-=diff;
+gains+=Math.max(diff,0);
+losses+=Math.max(-diff,0);
 }
 
-if(losses===0)return gains===0?50:100;
+let avgGain=gains/period;
+let avgLoss=losses/period;
 
-const rs=(gains/period)/(losses/period);
+for(let i=period+1;i<values.length;i++){
+const diff=values[i]-values[i-1];
+
+avgGain=(avgGain*(period-1)+Math.max(diff,0))/period;
+avgLoss=(avgLoss*(period-1)+Math.max(-diff,0))/period;
+}
+
+if(avgLoss===0){
+return avgGain===0?50:100;
+}
+
+const rs=avgGain/avgLoss;
 return 100-(100/(1+rs));
 }
 
@@ -374,31 +510,37 @@ encodeURIComponent(symbol)+
 "/ohlc?interval="+interval+"&limit=100";
 
 const response=await fetch(url,{
+method:"GET",
 cache:"no-store",
 mode:"cors",
 signal:controller.signal,
 headers:{"Accept":"application/json"}
 });
 
-if(!response.ok)
-throw new Error("OHLC HTTP "+response.status);
+if(!response.ok){
+throw new Error("خطأ مصدر الشموع: "+response.status);
+}
 
 const data=await response.json();
 
-if(!Array.isArray(data.bars))
-throw new Error("صيغة بيانات الشموع غير صحيحة");
+if(!data||!Array.isArray(data.bars)){
+throw new Error("بيانات الشموع غير صالحة");
+}
 
 const bars=data.bars
 .filter(b=>
-!b.isOpen&&
-Number.isFinite(Number(b.close))
+b.isOpen===false&&
+Number.isFinite(Number(b.close))&&
+Number(b.close)>0&&
+Number.isFinite(Date.parse(b.openTime))
 )
 .sort((a,b)=>
-new Date(a.openTime)-new Date(b.openTime)
+Date.parse(a.openTime)-Date.parse(b.openTime)
 );
 
-if(bars.length<30)
-throw new Error("عدد الشموع المكتملة غير كافٍ");
+if(bars.length<30){
+throw new Error("الشموع المكتملة غير كافية");
+}
 
 return bars.map(b=>Number(b.close));
 
@@ -407,16 +549,15 @@ clearTimeout(timer);
 }
 }
 
-function timeframeScore(values){
-const recent=values.slice(-60);
-
-const fast=ema(recent,9);
-const slow=ema(recent,21);
+function calculateTimeframe(values){
+const fast=ema(values,9);
+const slow=ema(values,21);
 
 const last=values[values.length-1];
-const prior=values[values.length-4];
-const momentum=last-prior;
-const strength=rsi(values.slice(-30),14);
+const previous=values[values.length-4];
+
+const momentum=last-previous;
+const strength=calculateRSI(values,14);
 
 let score=0;
 
@@ -446,35 +587,37 @@ async function analyzeAsset(asset){
 const node=byId("signal-"+asset.id);
 
 try{
-
-const [m15,h1]=await Promise.all([
+const results=await Promise.all([
 getCandles(asset.symbol,"15m"),
 getCandles(asset.symbol,"1h")
 ]);
 
-const a=timeframeScore(m15);
-const b=timeframeScore(h1);
+const shortTerm=calculateTimeframe(results[0]);
+const longTerm=calculateTimeframe(results[1]);
 
-const combined=a.score+b.score;
+const total=shortTerm.score+longTerm.score;
 
-/* Directional indicator score, not probability */
-const buy=Math.max(0,Math.min(100,Math.round(50+combined*6.25)));
+/* Directional indicator score, NOT profit probability */
+const buy=Math.max(
+0,
+Math.min(100,Math.round(50+total*6.25))
+);
+
 const sell=100-buy;
 
 let state="WAIT";
 let label="انتظار";
+let cls="wait";
 
-if(buy>=62&&buy-sell>=24){
+if(buy>=62){
 state="BUY";
 label="شراء";
-}else if(sell>=62&&sell-buy>=24){
+cls="buy";
+}else if(sell>=62){
 state="SELL";
 label="بيع";
+cls="sell";
 }
-
-const cls=
-state==="BUY"?"buy":
-state==="SELL"?"sell":"wait";
 
 node.innerHTML=
 '<div class="signal-head">'+
@@ -503,9 +646,9 @@ node.innerHTML=
 '</div>'+
 
 '<div class="signal-detail">'+
-'RSI 15 دقيقة: '+a.rsi.toFixed(1)+
-' | RSI ساعة: '+b.rsi.toFixed(1)+
-'<br>التحليل من شموع مغلقة فقط'+
+'RSI 15 دقيقة: '+shortTerm.rsi.toFixed(1)+
+'<br>RSI ساعة: '+longTerm.rsi.toFixed(1)+
+'<br>التحليل من شموع مكتملة فقط'+
 '<br>آخر تحليل: '+new Date().toLocaleTimeString("ar")+
 '</div>';
 
@@ -520,7 +663,6 @@ node.innerHTML=
 'لا توجد توصية: تعذر الحصول على بيانات شموع موثوقة. '+
 safeText(error.message||error)+
 '</div>';
-
 }
 }
 
@@ -538,7 +680,7 @@ analyzing=false;
 }
 }
 
-/* Start */
+/* START */
 refreshAll();
 setInterval(refreshAll,30000);
 
