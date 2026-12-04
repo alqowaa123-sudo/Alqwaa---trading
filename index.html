@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -202,6 +200,37 @@ color:var(--muted);
 font-size:13px;
 line-height:1.8;
 margin-top:14px;
+}
+
+/* ENTRY / STOP LOSS / TAKE PROFIT */
+.trade-levels{
+display:grid;
+grid-template-columns:1fr;
+gap:9px;
+margin-top:16px;
+padding-top:14px;
+border-top:1px solid var(--border);
+}
+.trade-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+font-size:14px;
+}
+.trade-value{
+direction:ltr;
+font-weight:bold;
+font-size:16px;
+}
+.trade-value.entry{color:var(--gold2)}
+.trade-value.stop{color:var(--red)}
+.trade-value.target{color:var(--green)}
+.trade-warning{
+color:#e8d18a;
+font-size:12px;
+line-height:1.7;
+margin-top:10px;
 }
 @media(max-width:420px){
 body{padding:12px}
@@ -550,6 +579,118 @@ clearTimeout(timer);
 }
 }
 
+/* ADDED: Read completed 15-minute candle highs/lows for trade levels.
+   This uses the existing OHLC provider and does not change the signal score. */
+async function getLevelCandles(symbol){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),15000);
+
+try{
+const url=
+"https://biquote.io/api/"+
+encodeURIComponent(symbol)+
+"/ohlc?interval=15m&limit=100";
+
+const response=await fetch(url,{
+method:"GET",
+cache:"no-store",
+mode:"cors",
+signal:controller.signal,
+headers:{"Accept":"application/json"}
+});
+
+if(!response.ok){
+throw new Error("تعذر جلب شموع مستويات الصفقة: "+response.status);
+}
+
+const data=await response.json();
+
+if(!data||!Array.isArray(data.bars)){
+throw new Error("بيانات شموع المستويات غير صالحة");
+}
+
+const bars=data.bars
+.filter(b=>
+b.isOpen===false&&
+Number.isFinite(Number(b.low))&&
+Number.isFinite(Number(b.high))&&
+Number(b.low)>0&&
+Number(b.high)>=Number(b.low)&&
+Number.isFinite(Date.parse(b.openTime))
+)
+.sort((a,b)=>
+Date.parse(a.openTime)-Date.parse(b.openTime)
+);
+
+if(bars.length<20){
+throw new Error("لا توجد 20 شمعة مكتملة لحساب مستويات الصفقة");
+}
+
+return bars.slice(-20);
+
+}finally{
+clearTimeout(timer);
+}
+}
+
+/* ADDED: Entry uses the existing live quote; SL uses the last 20 completed
+   15m candles; TP is set at 1.5 times the entry-to-stop distance. */
+async function calculateTradeLevels(asset,signal){
+const tick=await getTick(asset.symbol);
+const entry=Number(tick.mid);
+
+if(!Number.isFinite(entry)||entry<=0){
+throw new Error("سعر الدخول غير متاح");
+}
+
+const bars=await getLevelCandles(asset.symbol);
+const lows=bars.map(b=>Number(b.low));
+const highs=bars.map(b=>Number(b.high));
+
+let stop;
+let target;
+
+if(signal==="BUY"){
+stop=Math.min(...lows);
+
+if(!Number.isFinite(stop)||stop<=0||stop>=entry){
+throw new Error("مستوى وقف الخسارة غير صالح للشراء");
+}
+
+const risk=entry-stop;
+target=entry+(risk*1.5);
+
+}else if(signal==="SELL"){
+stop=Math.max(...highs);
+
+if(!Number.isFinite(stop)||stop<=entry){
+throw new Error("مستوى وقف الخسارة غير صالح للبيع");
+}
+
+const risk=stop-entry;
+target=entry-(risk*1.5);
+
+}else{
+return "";
+}
+
+if(!Number.isFinite(target)||target<=0){
+throw new Error("تعذر حساب جني الأرباح");
+}
+
+return (
+'<div class="trade-levels">'+
+'<div class="trade-row"><span>سعر الدخول (Entry)</span>'+
+'<b class="trade-value entry">'+numberFormat(entry,asset.digits)+'</b></div>'+
+'<div class="trade-row"><span>وقف الخسارة (SL)</span>'+
+'<b class="trade-value stop">'+numberFormat(stop,asset.digits)+'</b></div>'+
+'<div class="trade-row"><span>جني الأرباح (TP)</span>'+
+'<b class="trade-value target">'+numberFormat(target,asset.digits)+'</b></div>'+
+'<div class="trade-warning">مستويات فنية تقديرية محسوبة من آخر 20 شمعة مكتملة على 15 دقيقة، والهدف يساوي 1.5 من مقدار المخاطرة. تحقق من سعر وسيطك قبل تنفيذ الصفقة.</div>'+
+'</div>'
+);
+}
+
 function calculateTimeframe(values){
 const fast=ema(values,9);
 const slow=ema(values,21);
@@ -620,6 +761,24 @@ label="بيع";
 cls="sell";
 }
 
+/* ADDED: Calculate trade levels only for an active BUY or SELL signal.
+   If level data is unavailable, keep the original signal and show the error. */
+let levelsHtml="";
+
+if(state==="BUY"||state==="SELL"){
+try{
+levelsHtml=await calculateTradeLevels(asset,state);
+}catch(levelError){
+levelsHtml=
+'<div class="trade-warning">تعذر حساب مستويات الدخول ووقف الخسارة والهدف: '+
+safeText(levelError.message||levelError)+
+'</div>';
+}
+}else{
+levelsHtml=
+'<div class="trade-warning">لا توجد مستويات دخول حالياً — بانتظار إشارة BUY أو SELL.</div>';
+}
+
 node.innerHTML=
 '<div class="signal-head">'+
 '<span>'+asset.name+'</span>'+
@@ -651,7 +810,8 @@ node.innerHTML=
 '<br>RSI ساعة: '+longTerm.rsi.toFixed(1)+
 '<br>التحليل من شموع مكتملة فقط'+
 '<br>آخر تحليل: '+new Date().toLocaleTimeString("ar")+
-'</div>';
+'</div>'+
+levelsHtml;
 
 }catch(error){
 
